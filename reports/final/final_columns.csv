@@ -83,3 +83,27 @@ PC3,final: PCA,float64,201837,27.34
 PC4,final: PCA,float64,201837,27.34
 PC5,final: PCA,float64,201837,27.34
 PC6,final: PCA,float64,201837,27.34
+outlier_status_fondi_limit,final: Phase II outlier flags,category,27238,90.19
+outlier_status_vlera_fituese,final: Phase II outlier flags,category,19799,92.87
+outlier_status_vlera_kontrate,final: Phase II outlier flags,category,3793,98.63
+outlier_status_ditet_publikim_hapje,final: Phase II outlier flags,category,3752,98.65
+outlier_status_kohezgjatja_tenderit,final: Phase II outlier flags,category,50176,81.94
+outlier_status_ditet_nga_zgjedhjet,final: Phase II outlier flags,category,1469,99.47
+statusi_kontrate_vs_vlere,final: Phase II outlier flags,object,26749,90.37
+publikim_i_vonuar,final: Phase II outlier flags,bool,277764,0.0
+kursimi_impossible,final: Phase II outlier flags,bool,277764,0.0
+kursimi_signed_log,final: Phase II outlier flags,float64,195665,29.56
+kursimi_signed_log_minmax,final: Phase II outlier flags,float64,195665,29.56
+kursimi_signed_log_z,final: Phase II outlier flags,float64,195665,29.56
+kursimi_pct_signed_log,final: Phase II outlier flags,float64,195665,29.56
+kursimi_pct_signed_log_minmax,final: Phase II outlier flags,float64,195665,29.56
+kursimi_pct_signed_log_z,final: Phase II outlier flags,float64,195665,29.56
+outlier_status_ofertat_dorezuara,final: Phase II outlier flags,category,1658,99.4
+outlier_status_ofertat_kualifikuara,final: Phase II outlier flags,category,2750,99.01
+outlier_status_cpv_count,final: Phase II outlier flags,category,13038,95.31
+outlier_status_fituesi,final: Phase II outlier flags,str,86361,68.91
+nipt_klasa,final: Phase II outlier flags,str,223884,19.4
+outlier_status_konsistenca,final: Phase II outlier flags,object,4966,98.21
+arsye_konsistenca,final: Phase II outlier flags,object,5128,98.15
+mahalanobis_d2,final: Phase II outlier flags,float64,201837,27.34
+outlier_status_multivariant,final: Phase II outlier flags,object,15543,94.4

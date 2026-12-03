@@ -19,7 +19,11 @@ src.time_integration.integrated_dataset) and adds the last steps:
    src.values_winners.transformation).
 3. PCA components (see src.values_winners.pca); procedures without all PCA
    features keep NaN.
-4. Columns with a single value carry no information and are dropped.
+4. Phase II outlier-detection flags, both parts (see src.outliers.amounts_time,
+   src.outliers.competition_winners and docs/outliers.md). Imported inside
+   add_outlier_flags, not at module level: both of those modules import `build`
+   from this module, so a module-level import here would be circular.
+5. Columns with a single value carry no information and are dropped.
 
 Usage (from the repository root):
     python -m src.final.final_dataset [csv_folder]
@@ -114,6 +118,31 @@ def add_pca(df):
     return df.join(scores.iloc[:, :n]), explained.head(n)
 
 
+def add_outlier_flags(df):
+    """Merge in the Phase II outlier-detection flags of both parts.
+
+    Called on the dataset after consistency, transformation and PCA, since the
+    multivariate detection (src.outliers.competition_winners) needs PC1-PC6.
+    Nothing from Phase I is changed; only new columns are added.
+    """
+    from src.outliers.amounts_time import flag_columns as amounts_time_flags
+    from src.outliers.competition_winners import KEYS as COMPETITION_KEYS
+    from src.outliers.competition_winners import flag_columns as competition_flags
+    from src.outliers.competition_winners import (impossible_counts, multivariate,
+                                                   review_contradictions, univariate,
+                                                   winner_profile)
+
+    df = df.join(amounts_time_flags(df))
+
+    statuses, _, _, impossible = univariate(df)
+    profile = winner_profile(df)
+    contradiction, reason, _, _ = review_contradictions(df)
+    any_impossible = pd.concat(impossible_counts(df), axis=1).any(axis=1)
+    multi, _, _, _ = multivariate(df, any_impossible)
+    competition = competition_flags(df, statuses, profile, contradiction, reason, multi)
+    return df.join(competition.drop(columns=COMPETITION_KEYS))
+
+
 def drop_constant(df):
     """Drop columns that have the same value (or only missing) in every row."""
     constant = [c for c in df.columns if df[c].nunique(dropna=False) <= 1]
@@ -156,6 +185,9 @@ def build(raw):
     df = add_consistency_flags(integrated)
     df, transformation = transform(df)
     df, variance = add_pca(df)
+    before_flags = set(df.columns)
+    df = add_outlier_flags(df)
+    outlier_flag_columns = [c for c in df.columns if c not in before_flags]
     df, constant = drop_constant(df)
 
     added = {c: "final: consistency" for c in [
@@ -163,12 +195,14 @@ def build(raw):
         "anulim_kontradiktor", "arsye_kontradikte", "statusi_analitik"]}
     added |= {c: "final: transformation" for c in df.columns if c.endswith(("_log", "_log_minmax", "_log_z"))}
     added |= {c: "final: PCA" for c in variance["component"]}
+    added |= {c: "final: Phase II outlier flags" for c in outlier_flag_columns}
     tables = {
         "final_summary": pd.DataFrame([
             ("Rows (procedures)", len(df)),
             ("Rows in the raw files", len(raw)),
             ("Columns in the integrated dataset", integrated.shape[1]),
             ("Columns added", len(added)),
+            ("  of which: Phase II outlier flags", len(outlier_flag_columns)),
             ("Constant columns dropped", len(constant)),
             ("Columns in the final dataset", df.shape[1]),
             (f"PCA components kept (>= {PCA_VARIANCE_PCT}% variance)", len(variance)),
