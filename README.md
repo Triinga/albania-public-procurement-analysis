@@ -2,17 +2,41 @@
 
 Analizë e prokurimit publik në Shqipëri për vitet **2016–2025** (277,764 procedura), e integruar me zgjedhjet kombëtare dhe periudhën COVID-19.
 
-Projekt grupor (Grupi 13) për lëndën **Përgatitja dhe vizualizimi i të dhënave**. Projekti ka 3 faza; ky repository përmban **Fazën I: përgatitjen e të dhënave** (mbledhja, tipet, kualiteti, integrimi, agregimi, mostrimi, pastrimi, vlerat e zbrazëta, krijimi i vetive, diskretizimi, binarizimi, transformimi, zgjedhja e vetive dhe reduktimi i dimensionit me PCA).
+Projekt grupor (Grupi 13) për lëndën **Përgatitja dhe vizualizimi i të dhënave**. Projekti ka 3 faza:
 
-Rezultati përfundimtar është **`prokurimi_final.csv`** (277,764 procedura × 84 kolona), i përshkruar te [docs/final_dataset.md](docs/final_dataset.md). Hapat shpjegohen një nga një te notebook-u [notebooks/01_parapercesimi.ipynb](notebooks/01_parapercesimi.ipynb).
+| Faza | Përmbajtja | Statusi |
+|---|---|---|
+| **I — Përgatitja e të dhënave** | Mbledhja, tipet, kualiteti, integrimi, agregimi, mostrimi, pastrimi, vlerat e zbrazëta, krijimi i vetive, diskretizimi, binarizimi, transformimi, zgjedhja e vetive, PCA | ✅ E kompletuar |
+| **II — Detektimi i përjashtuesve dhe eksplorimi** | Detektim univariant (IQR, z-score i fortë/MAD) dhe multivariant (distanca Mahalanobis); ndarja e gabimeve reale nga vlerat e vërteta por të rralla; statistika përmbledhëse, korrelacione, krahasime sipas grupeve, tabela kryqëzimi, përqendrimi i tregut | ✅ E kompletuar |
+| **III — Vizualizimi** | — | Nuk ka filluar ende; nuk është pjesë e këtij repository-t |
 
-## Anëtarët dhe ndarja e punës
+## Përmbajtja
 
-| Anëtari | Pjesa | Kolonat | Dokumentimi |
-|---|---|---|---|
-| Marigona Hamiti | Vlerat dhe fituesit | `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontrates`, `Lidhja_e_kontrates_me_TVSH`, `Fituesi`, `NIPT_i_fituesit` | [docs/values_winners.md](docs/values_winners.md) |
-| Semine Muharremi | Koha dhe integrimi | `Data_e_publikimit`, `Data_e_hapjes`, `Data_e_mbylljes`, `Numri_i_references`, `viti` | [docs/time_integration.md](docs/time_integration.md) |
-| Tringa Baftiu | Procedura dhe konkurrenca | `Autoriteti_kontraktues`, `Objekti_i_prokurimit`, `Lloji_i_procedures`, `Tipi_i_kontrates`, `Lloji_i_marreveshjes_kuader`, `Anulluar`, `Arsyeja_e_anullimit`, `Pezulluar`, ofertat, `Kodet_CPV` | [docs/procedure_competition.md](docs/procedure_competition.md) |
+1. [Gjetjet kryesore](#gjetjet-kryesore)
+2. [Rezultatet](#rezultatet)
+3. [Mbledhja e të dhënave](#mbledhja-e-të-dhënave)
+4. [Struktura e repository-t](#struktura-e-repository-t)
+5. [Si ekzekutohet](#si-ekzekutohet)
+
+## Gjetjet kryesore
+
+- **7,170 procedura (2.58%)** kishin datë hapjeje para datës së publikimit — logjikisht e pamundur; u gjet se publikimi ishte regjistruar me vonesë dhe u korrigjua ([`docs/time_integration.md`](docs/time_integration.md)).
+- **27,708 tenderë** janë të shënuar të anuluar, por kanë fitues — jo domosdoshmërisht gabim (93% janë procedura me vlerë të vogël, ku anulimi mund të vijë pas shpalljes); secili u klasifikua në një status analitik të qartë, pa fshirë apo ndryshuar asnjë vlerë origjinale ([`docs/final_dataset.md`](docs/final_dataset.md)).
+- **5,985 gabime njësie/decimali** (p.sh. një shumë e shkruar në lekë kur duhej në mijëra lekë) u identifikuan në mënyrë të pavarur nga dy metoda krejt të ndryshme — kontroll statistikor i thjeshtë dhe detektim multivariant (Mahalanobis) — dhe u përputhën **100%** mes tyre ([`docs/outliers.md`](docs/outliers.md)).
+- Pas heqjes së këtyre gabimeve, korrelacioni i vërtetë mes fondit të parashikuar dhe vlerës fituese del **0.983** (Pearson), ndërsa mbi të dhënat e papastruara dukej vetëm **0.718** — provë se gabimet e vogla në numër mund të fshehin lidhje të forta reale ([`docs/exploration.md`](docs/exploration.md)).
+- `kursimi_pct` (përqindja e kursimit) shkonte deri në **-8.75 miliardë%** — jo nga mbishpenzime të mëdha reale, por nga një `Fondi_limit` thuajse zero (p.sh. 7 lekë) që e bënte përqindjen artificialisht gjigante; u identifikua, u shënua me flag dhe u transformua veçmas ([`docs/outliers.md`](docs/outliers.md)).
+
+## Rezultatet
+
+| Çfarë | Përshkrimi |
+|---|---|
+| **Dataset-i final** — [`prokurimi_final.csv`](docs/final_dataset.md) | 277,764 procedura × **108 kolona**: 84 nga Faza I (tipet, pastrimi, vetitë, transformimi, PCA) + 24 flag-e nga Faza II (detektimi i përjashtuesve). |
+| **Detektimi i përjashtuesve** — [`docs/outliers.md`](docs/outliers.md) | Metoda, pragjet dhe arsyetimi pas çdo vendimi (çka është "gabim" dhe çka është "e vërtetë por e rrallë"). |
+| **Eksplorimi** — [`docs/exploration.md`](docs/exploration.md) | Statistika përmbledhëse, korrelacione, krahasime COVID/zgjedhje, përqendrimi i tregut, interpretimi i PCA-së. |
+| **Hapat e Fazës I** — [`notebooks/01_parapercesimi.ipynb`](notebooks/01_parapercesimi.ipynb) | Çdo hap i përgatitjes së të dhënave, me shpjegime dhe rezultate. |
+| **Hapat e Fazës II** — [`notebooks/02_perjashtuesit_eksplorimi.ipynb`](notebooks/02_perjashtuesit_eksplorimi.ipynb) | Detektimi, mënjanimi i zbulimeve jo të sakta dhe eksplorimi, me shpjegime dhe rezultate. |
+
+Dokumentimi i detajuar i secilës pjesë të Fazës I: [`docs/values_winners.md`](docs/values_winners.md) (vlerat dhe fituesit), [`docs/time_integration.md`](docs/time_integration.md) (koha dhe integrimi), [`docs/procedure_competition.md`](docs/procedure_competition.md) (procedura dhe konkurrenca).
 
 ## Mbledhja e të dhënave
 
@@ -47,15 +71,17 @@ Rezultati përfundimtar është **`prokurimi_final.csv`** (277,764 procedura × 
 │   ├── raw/          # 10 CSV-të e APP-së (jo në git, ndahen në Google Drive)
 │   ├── processed/    # dataset-et e gjeneruara nga skriptet (jo në git)
 │   └── reference/    # tabelat ndihmëse (ndarjet CPV)
-├── docs/             # dokumentimi i secilës pjesë dhe i dataset-it përfundimtar
-├── notebooks/        # notebook-u që tregon hapat e Fazës I
-├── reports/          # tabelat e rezultateve (CSV të vogla), një folder për secilën pjesë
+├── docs/             # dokumentimi i secilës pjesë, i dataset-it final, i detektimit dhe i eksplorimit
+├── notebooks/        # 01: hapat e Fazës I · 02: detektimi, mënjanimi dhe eksplorimi i Fazës II
+├── reports/          # tabelat e rezultateve (CSV), një folder për secilën pjesë/hap
 └── src/
-    ├── common/                 # funksione të përbashkëta (leximi, kualiteti, mungesat, vetitë, transformimi, PCA, mostrimi)
-    ├── values_winners/         # vlerat dhe fituesit (+ transformimi, agregimi, PCA)
-    ├── time_integration/       # koha dhe integrimi (+ dataset-i i integruar, mostrimi)
-    ├── procedure_competition/  # procedura dhe konkurrenca (+ CPV, encoding, zgjedhja e vetive)
-    └── final/                  # dataset-i përfundimtar
+    ├── common/                 # funksione të përbashkëta (leximi, kualiteti, transformimi, PCA, detektimi)
+    ├── values_winners/          # Faza I: vlerat dhe fituesit (+ transformimi, agregimi, PCA)
+    ├── time_integration/        # Faza I: koha dhe integrimi (+ dataset-i i integruar, mostrimi)
+    ├── procedure_competition/   # Faza I: procedura dhe konkurrenca (+ CPV, encoding, zgjedhja e vetive)
+    ├── final/                   # Faza I + II: dataset-i përfundimtar (bashkon gjithçka)
+    ├── outliers/                # Faza II: detektimi i përjashtuesve
+    └── exploration/             # Faza II: eksplorimi
 ```
 
 Të dhënat raw dhe dataset-et e gjeneruara nuk ruhen në git, sepse janë të mëdha dhe rikrijohen nga kodi. Në git ruhen vetëm kodi, dokumentimi dhe raportet.
@@ -76,20 +102,21 @@ pip install -r requirements.txt
 python -m src.final.final_dataset
 ```
 
-Skripti i bën vetë të gjithë hapat e Fazës I për të tri pjesët (pastrimin, vlerat e zbrazëta, vetitë, integrimin e zgjedhjeve dhe CPV, transformimin dhe PCA-në), ndaj nuk duhet ekzekutuar asnjë skript tjetër më parë. Zgjat rreth 1 minutë dhe krijon `data/processed/prokurimi_final.csv` (277,764 rreshta × 84 kolona, ~218 MB). Përshkrimi i kolonave: [`reports/final/final_columns.csv`](reports/final/final_columns.csv).
+Skripti i bën vetë të gjithë hapat — pastrimin, vlerat e zbrazëta, vetitë, integrimin e zgjedhjeve dhe CPV, transformimin, PCA-në, **dhe detektimin e përjashtuesve të Fazës II** — ndaj nuk duhet ekzekutuar asnjë skript tjetër më parë. Krijon `data/processed/prokurimi_final.csv` (277,764 rreshta × **108 kolona**: 84 nga Faza I + 24 flag-e nga Faza II, ~220 MB). Përshkrimi i kolonave: [`reports/final/final_columns.csv`](reports/final/final_columns.csv).
 
-Nëse duhet vetëm dataset-i i integruar, pa transformimin dhe PCA-në (64 kolona, ~155 MB): `python -m src.time_integration.integrated_dataset`.
+Nëse duhet vetëm dataset-i i integruar i Fazës I, pa transformimin dhe PCA-në (64 kolona, ~155 MB): `python -m src.time_integration.integrated_dataset`.
 
-**4. Notebook-u** (opsional, për të parë hapat dhe rezultatet):
+**4. Notebook-et** (opsionale, për të parë hapat dhe rezultatet):
 
 ```bash
-jupyter notebook notebooks/01_parapercesimi.ipynb
+jupyter notebook notebooks/01_parapercesimi.ipynb        # Faza I
+jupyter notebook notebooks/02_perjashtuesit_eksplorimi.ipynb  # Faza II
 ```
 
-**5. Hapat e veçantë** (opsionale: për të rigjeneruar raportet e secilës pjesë). Çdo skript pranon si argument opsional dosjen me CSV-të (parazgjedhja: `data/raw/`):
+**5. Hapat e veçantë** (opsionale: për të rigjeneruar raportet e secilës pjesë apo hapi). Çdo skript pranon si argument opsional dosjen me CSV-të (parazgjedhja: `data/raw/`):
 
 ```bash
-# Vlerat dhe fituesit
+# Faza I — Vlerat dhe fituesit
 python -m src.values_winners.data_types
 python -m src.values_winners.quality
 python -m src.values_winners.cleaning
@@ -99,7 +126,7 @@ python -m src.values_winners.transformation
 python -m src.values_winners.aggregation
 python -m src.values_winners.pca
 
-# Koha dhe integrimi
+# Faza I — Koha dhe integrimi
 python -m src.time_integration.data_types
 python -m src.time_integration.quality
 python -m src.time_integration.cleaning
@@ -108,11 +135,19 @@ python -m src.time_integration.features
 python -m src.time_integration.sampling
 python -m src.time_integration.integrated_dataset
 
-# Procedura dhe konkurrenca (dosja dhe intervali i viteve)
+# Faza I — Procedura dhe konkurrenca (dosja dhe intervali i viteve)
 python -m src.procedure_competition.prepare data/raw 2016 2025
 
-# Dataset-i përfundimtar
+# Faza I — Dataset-i final (bashkon të tria pjesët + flag-et e Fazës II)
 python -m src.final.final_dataset
+
+# Faza II — Detektimi i përjashtuesve
+python -m src.outliers.amounts_time            # shumat dhe koha
+python -m src.outliers.competition_winners     # konkurrenca, procedura dhe fituesit
+
+# Faza II — Eksplorimi (kërkon raportet e detektimit më sipër)
+python -m src.exploration.amounts_time
+python -m src.exploration.competition_winners
 ```
 
-Raportet ruhen te `reports/<pjesa>/`. Dataset-et e gjeneruara ruhen te `data/processed/`; për procedurat dhe konkurrencën, te `reports/procedure_competition/<intervali>/` (edhe këto jashtë git-it).
+Raportet ruhen te `reports/<pjesa>/`. Dataset-et dhe flag-et e gjeneruara ruhen te `data/processed/`; për procedurat dhe konkurrencën, te `reports/procedure_competition/<intervali>/` (edhe këto jashtë git-it).

@@ -2,8 +2,9 @@ metric,value
 Rows (procedures),277764
 Rows in the raw files,277764
 Columns in the integrated dataset,64
-Columns added,21
+Columns added,45
+  of which: Phase II outlier flags,24
 Constant columns dropped,1
-Columns in the final dataset,84
+Columns in the final dataset,108
 PCA components kept (>= 90% variance),6
 Procedures with PCA components,201837

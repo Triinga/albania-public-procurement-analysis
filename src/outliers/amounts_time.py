@@ -41,6 +41,18 @@ from src.final.final_dataset import build
 from src.time_integration.quality import late_publication
 
 OUT_DIR = Path("reports/outliers")
+PROCESSED_DIR = Path("data/processed")
+KEYS = ["Numri_i_references", "Autoriteti_kontraktues", "year"]
+
+# Column -> short Albanian name used in the flag/report columns (outlier_status_<name>).
+COLUMN_NAMES = {
+    "Fondi_limit": "fondi_limit",
+    "Vlera_e_fituesit": "vlera_fituese",
+    "Vlera_e_fituesit_ne_lidhjen_e_kontrates": "vlera_kontrate",
+    "ditet_publikim_hapje": "ditet_publikim_hapje",
+    "kohezgjatja_e_tenderit": "kohezgjatja_tenderit",
+    "ditet_nga_zgjedhjet": "ditet_nga_zgjedhjet",
+}
 
 # Columns checked here, with whether the log scale applies (amounts and most
 # durations are right-skewed and non-negative; days-to-election can be
@@ -158,6 +170,34 @@ def late_publications_phase2(df):
     return rows.sort_values("ditet_vonese", ascending=False)
 
 
+def flag_columns(df):
+    """One row per procedure: this part's Phase II flags, for the final dataset.
+
+    Pure function of `df` (no file I/O), so `src.final.final_dataset.build` can
+    call it directly and merge the result, instead of reading a report file.
+    """
+    flags = pd.DataFrame(index=df.index)
+    for column in AMOUNT_COLUMNS + TIME_COLUMNS_LOG:
+        status, _ = detect_column(df, column, log=True)
+        flags[f"outlier_status_{COLUMN_NAMES[column]}"] = status
+    for column in TIME_COLUMNS_LINEAR:
+        status, _ = detect_column(df, column, log=False)
+        flags[f"outlier_status_{COLUMN_NAMES[column]}"] = status
+
+    contract_status, _ = contract_vs_winner_value(df)
+    flags["statusi_kontrate_vs_vlere"] = contract_status
+
+    flags["publikim_i_vonuar"] = late_publication(df, df["Data_e_publikimit"])
+
+    with_savings, _, _ = transform_savings(df)
+    savings_columns = ["kursimi_impossible", "kursimi_signed_log", "kursimi_signed_log_minmax",
+                       "kursimi_signed_log_z", "kursimi_pct_signed_log", "kursimi_pct_signed_log_minmax",
+                       "kursimi_pct_signed_log_z"]
+    for column in savings_columns:
+        flags[column] = with_savings[column]
+    return flags
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else DATA_DIR
@@ -178,14 +218,17 @@ def main():
     outlier_summary = pd.concat(summaries, ignore_index=True)
     contract_status, contract_summary = contract_vs_winner_value(df)
     late = late_publications_phase2(df)
-    df, savings_transform_summary, savings_counts = transform_savings(df)
+    _, savings_transform_summary, savings_counts = transform_savings(df)
+    flags = flag_columns(df)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     outlier_summary.to_csv(OUT_DIR / "amounts_time_outlier_summary.csv", index=False)
     contract_summary.to_csv(OUT_DIR / "contract_vs_winner_value.csv", index=False)
     late.to_csv(OUT_DIR / "late_publications_phase2.csv", index=False)
     savings_counts.to_csv(OUT_DIR / "savings_transformation_counts.csv", index=False)
     savings_transform_summary.to_csv(OUT_DIR / "savings_transformation_summary.csv", index=False)
+    pd.concat([df[KEYS], flags], axis=1).to_csv(PROCESSED_DIR / "outliers_amounts_time.csv", index=False)
 
     with pd.option_context("display.width", 200, "display.max_rows", 200):
         print("Outliers (amounts and time), by column and status:")
@@ -197,6 +240,8 @@ def main():
         print("\nTransformation of kursimi/kursimi_pct:")
         print(savings_counts.to_string(index=False))
         print(savings_transform_summary.to_string(index=False))
+    print(f"\nFlags for {len(flags):,} procedures saved to "
+          f"{PROCESSED_DIR / 'outliers_amounts_time.csv'}")
 
 
 if __name__ == "__main__":
