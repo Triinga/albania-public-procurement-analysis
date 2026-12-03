@@ -1,16 +1,16 @@
 column,outlier_status,procedures
 Fondi_limit,gabim,5985
-Fondi_limit,e vërtetë por e rrallë,11697
-Fondi_limit,e pasigurt,9556
-Fondi_limit,(nuk është përjashtues),250526
+Fondi_limit,e vërtetë por e rrallë,6031
+Fondi_limit,e pasigurt,2559
+Fondi_limit,(nuk është përjashtues),263189
 Vlera_e_fituesit,gabim,5993
-Vlera_e_fituesit,e vërtetë por e rrallë,6504
-Vlera_e_fituesit,e pasigurt,7302
-Vlera_e_fituesit,(nuk është përjashtues),257965
+Vlera_e_fituesit,e vërtetë por e rrallë,2187
+Vlera_e_fituesit,e pasigurt,2515
+Vlera_e_fituesit,(nuk është përjashtues),267069
 Vlera_e_fituesit_ne_lidhjen_e_kontrates,gabim,1
-Vlera_e_fituesit_ne_lidhjen_e_kontrates,e vërtetë por e rrallë,2690
-Vlera_e_fituesit_ne_lidhjen_e_kontrates,e pasigurt,1102
-Vlera_e_fituesit_ne_lidhjen_e_kontrates,(nuk është përjashtues),273971
+Vlera_e_fituesit_ne_lidhjen_e_kontrates,e vërtetë por e rrallë,2639
+Vlera_e_fituesit_ne_lidhjen_e_kontrates,e pasigurt,972
+Vlera_e_fituesit_ne_lidhjen_e_kontrates,(nuk është përjashtues),274152
 ditet_publikim_hapje,gabim,0
 ditet_publikim_hapje,e vërtetë por e rrallë,0
 ditet_publikim_hapje,e pasigurt,3752

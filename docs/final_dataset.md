@@ -1,10 +1,10 @@
-# Dataset-i përfundimtar i Pjesës I
+# Dataset-i përfundimtar
 
-`prokurimi_final.csv` bashkon punën e të tri pjesëve në një tabelë të vetme, gati për analizën e Pjesës II dhe vizualizimin e Pjesës III.
+`prokurimi_final.csv` bashkon punën e të tri pjesëve të Fazës I **dhe** flag-et e detektimit të përjashtuesve të Fazës II në një tabelë të vetme, gati për vizualizimin e Fazës III.
 
 > Kodi: [`src/final/final_dataset.py`](../src/final/final_dataset.py) · Ekzekutimi: `python -m src.final.final_dataset` · Raportet: [`reports/final/`](../reports/final/)
 >
-> Dataset-i ruhet te `data/processed/prokurimi_final.csv` (~218 MB, jashtë git-it).
+> Dataset-i ruhet te `data/processed/prokurimi_final.csv` (jashtë git-it).
 
 ## 1. Si ndërtohet
 
@@ -14,18 +14,19 @@
 | 2. Konsistenca mes pjesëve | Kolona të reja për statusin e tenderit dhe për tenderët e anuluar që kanë fitues (6 kolona) | Seksioni 2 më poshtë |
 | 3. Transformimi | Shumat: log, min-max, z-score (9 kolona) | [`values_winners.md`](values_winners.md#6-transformimi) |
 | 4. PCA | Komponentët që shpjegojnë ≥ 90% të variancës (6 kolona) | [`values_winners.md`](values_winners.md#8-reduktimi-i-dimensionit-pca) |
-| 5. Kolonat konstante | Hiqen kolonat me të njëjtën vlerë në çdo rresht | Seksioni 3 më poshtë |
+| 5. Flag-et e Fazës II | Detektimi i përjashtuesve, të dyja pjesët (24 kolona) | [`outliers.md`](outliers.md) |
+| 6. Kolonat konstante | Hiqen kolonat me të njëjtën vlerë në çdo rresht | Seksioni 3 më poshtë |
 
 | Kontrolli | Rezultati |
 |---|---|
 | Rreshta (procedura) | **277,764**, të njëjtë me skedarët raw; asnjë i humbur ose i dyfishuar |
 | Kolona në dataset-in e integruar | 64 |
-| Kolona të shtuara | 21 (6 konsistencë, 9 transformim, 6 PCA) |
+| Kolona të shtuara | 45 (6 konsistencë, 9 transformim, 6 PCA, 24 flag-e të Fazës II) |
 | Kolona të hequra | 1 (`offers_missing`, konstante) |
-| **Kolona në dataset-in përfundimtar** | **84** |
+| **Kolona në dataset-in përfundimtar** | **108** |
 | Procedura me komponentë PCA | 201,837 (të tjerat mbeten `NaN`, sepse PCA kërkon të gjitha vetitë) |
 
-Lista e plotë e kolonave, me hapin ku u shtuan, tipin dhe mungesat: [`final_columns.csv`](../reports/final/final_columns.csv).
+Lista e plotë e kolonave, me hapin ku u shtuan, tipin dhe mungesat: [`final_columns.csv`](../reports/final/final_columns.csv). Flag-et e Fazës II (gabim/e vërtetë/e pasigurt, konsistenca, Mahalanobis, etj.) janë dokumentuar hollësisht te [`outliers.md`](outliers.md); këtu thjesht bashkohen në dataset-in final, pa ndryshuar logjikën e tyre.
 
 ## 2. Konsistenca: tenderët e anuluar me fitues
 

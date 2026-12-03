@@ -431,7 +431,7 @@ PCA (*Principal Component Analysis*) bëhet mbi **dataset-in e integruar**, me v
 - **Z-score** u jep të gjitha vetive të njëjtën peshë; pa të, shumat në lekë do të dominonin.
 - PCA kërkon rreshta të plotë. Meqë strategjia e vlerave të zbrazëta nuk imputon, përdoren **201,837 procedura** (72.7%) që kanë të gjitha vetitë.
 
-**Korrelacioni** (pas transformimit) tregon që vetitë nuk janë të pavarura: `Numri_i_ofertave_te_dorezuara` ↔ `_kualifikuara` **0.86**, `Fondi_limit` ↔ `Vlera_e_fituesit` **0.72**, `Fondi_limit` ↔ `kohezgjatja_e_tenderit` **0.60**. Pa log-transformimin, korrelacioni fond–vlerë dilte 0.00, sepse vlerat ekstreme e fshihnin lidhjen. Tabela: [`pca_feature_correlation.csv`](../reports/values_winners/pca_feature_correlation.csv).
+**Korrelacioni** (pas transformimit) tregon që vetitë nuk janë të pavarura: `Numri_i_ofertave_te_dorezuara` ↔ `_kualifikuara` **0.86**, `Fondi_limit` ↔ `Vlera_e_fituesit` **0.72**, `Fondi_limit` ↔ `kohezgjatja_e_tenderit` **0.60**. Pa log-transformimin, korrelacioni fond–vlerë dilte 0.00, sepse vlerat ekstreme e fshihnin lidhjen. Tabela: [`pca_feature_correlation.csv`](../reports/values_winners/pca_feature_correlation.csv). (Faza II, pas detektimit të gabimeve të shkallës, e rillogarit këtë lidhje më saktë: Spearman 0.904 mbi të gjitha procedurat — shih [`docs/exploration.md`](exploration.md#12-matrica-e-korrelacionit-9-vetitë-e-pca-së); 0.72 këtu është vlera e papastruar e Fazës I, para se gabimet e shkallës të njiheshin.)
 
 ### 8.2 Varianca e shpjeguar
 
