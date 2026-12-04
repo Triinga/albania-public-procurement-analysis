@@ -25,7 +25,7 @@ Asnjë rresht nuk fshihet apo ndryshohet; `outlier_status` shtohet si kolonë e 
 
 ## 2. Pjesa e Semine: shumat dhe koha
 
-Kolonat: `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontrates` (log), `ditet_publikim_hapje`, `kohezgjatja_e_tenderit` (log), `ditet_nga_zgjedhjet` (shkallë origjinale). Statusi (siç e thotë seksioni 1) vendoset nga flag-et **brenda llojit** të procedurës; flag-et globale ruhen vetëm për krahasim ([`amounts_time_global_vs_group.csv`](../reports/outliers/amounts_time_global_vs_group.csv)), njësoj si te pjesa e Tringës (§4.2a) — një flag që del vetëm globalisht është vetë zbulim jo i saktë nga shkalla, jo provë se vlera është e pazakontë.
+Kolonat: `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontrates` (log), `ditet_publikim_hapje`, `kohezgjatja_e_tenderit` (log), `ditet_nga_zgjedhjet` (shkallë origjinale). Statusi (siç e thotë seksioni 1) vendoset nga flag-et **brenda llojit** të procedurës; flag-et globale ruhen vetëm për krahasim ([`amounts_time_global_vs_group.csv`](../reports/outliers/amounts_time_global_vs_group.csv)), njësoj si te pjesa e Tringës (§4.2a) — një flag që del vetëm globalisht është vetë zbulim jo i saktë nga shkalla, jo provë se vlera është e pazakontë. Po ashtu, në grupet ku IQR ose MAD = 0 (më shumë se gjysma e procedurave të një lloji kanë të njëjtën kohëzgjatje ose të njëjtin numër ditësh publikim–hapje), ajo metodë nuk gjykon dhe nuk shënon asgjë (`drop_zero_spread`, i njëjti funksion si te §4.2b). Pa këtë, IQR = 0 do ta shënonte çdo vlerë tjetër si përjashtuese, Në versionin e mëparshëm `kohezgjatja_e_tenderit` kishte 50,176 procedura (18%) të shënuara brenda llojit, por vetëm 99 globalisht, dhe 45,506 prej tyre "e pasigurt" (vetëm IQR i shënonte, sepse MAD = 0), që është pikërisht shenja e këtij efekti. Kufizimi: brenda një grupi me shpërndarje zero nuk kapet as një vlerë vërtet ekstreme; vlerat e pamundura (kohëzgjatje negative ose mbi 10 vjet) kapen gjithsesi nga rregulli i "gabim".
 
 ### 2.1 Pragu i "gabim" për shumat
 
@@ -55,7 +55,7 @@ Raporti `ratio = vlera_kontrate / vlera_fituese` mbi 51,503 rastet kur të dyja 
 | 90%–99% | 1.20 |
 | Maksimumi | 1.2028 |
 
-Pothuajse të gjitha rastet janë raporti **1.0** (pa ndryshim) ose **1.2** (+20%, pikërisht TVSH-ja shqiptare) — pra dallimi është **i rregullt**, siç parashikohej te Faza I. Prandaj: **brenda [0.75, 1.25] = e rregullt** (bandë e gjerë, me hapësirë edhe për negociata apo lote, edhe pse në praktikë mbulon vetëm modelin TVSH). Nga 26,749 rastet, **122 bien jashtë** këtij brezi — nga këto, 110 kanë vlerë kontrate **0** përballë një vlere fituese reale (kontratë e paregjistruar, jo thjesht shkallë tjetër). Këto 122 shkojnë për shqyrtim në Pjesën II, nuk fshihen.
+Pothuajse të gjitha rastet janë raporti **1.0** (pa ndryshim) ose **1.2** (+20%, pikërisht TVSH-ja shqiptare) — pra dallimi është **i rregullt**, siç parashikohej te Faza I. Prandaj: **brenda [0.75, 1.25] = e rregullt** (bandë e gjerë, me hapësirë edhe për negociata apo lote, edhe pse në praktikë mbulon vetëm modelin TVSH). Nga 26,749 rastet, **122 bien jashtë** këtij brezi — nga këto, 110 kanë vlerë kontrate **0** përballë një vlere fituese reale (kontratë e paregjistruar, jo thjesht shkallë tjetër). Këto 122 shënohen "Për shqyrtim" te `statusi_kontrate_vs_vlere` dhe nuk fshihen.
 
 ### 2.3 Kontrolli i 13 publikimeve të vonuara
 

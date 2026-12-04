@@ -19,7 +19,7 @@ Shembull, `Fondi_limit` dhe `Vlera_e_fituesit` (klasike + të forta, lista e plo
 | `Vlera_e_fituesit` | Të gjitha | 220,382 | 163M | 234,900 | 469.4 |
 | `Vlera_e_fituesit` | Pa gabimet | 214,202 | 4.6M | 242,000 | 255.6 |
 
-Mesatarja e `Vlera_e_fituesit` bie nga 163 milionë në 4.6 milionë lekë kur hiqen gabimet e shkallës — tregon sa fort e shtrembërojnë 5,993 rastet mesataren (mediana, përkundrazi, lëviz fare pak: 234,900 → 242,000, sepse është e fortë ndaj tyre). Asimetria e lartë (edhe pas largimit të gabimeve) është e pritshme te shumat në lekë; trajtohet në Pjesën II me transformimin log/log të shenjuar (`docs/outliers.md` §2.4).
+Mesatarja e `Vlera_e_fituesit` bie nga 163 milionë në 4.6 milionë lekë kur hiqen gabimet e shkallës — tregon sa fort e shtrembërojnë 5,993 rastet mesataren (mediana, përkundrazi, lëviz fare pak: 234,900 → 242,000, sepse është e fortë ndaj tyre). Asimetria e lartë (edhe pas largimit të gabimeve) është e pritshme te shumat në lekë; trajtohet me transformimin log/log të shenjuar (`docs/outliers.md` §2.4).
 
 ### 1.2 Matrica e korrelacionit (9 vetitë e PCA-së)
 
@@ -39,10 +39,10 @@ Mbi të njëjtat 9 veti dhe 201,837 procedura si PCA-ja (`src.values_winners.pca
 | Gjatë COVID | 41,212 | 400,000 | 275,000 | **7.95** | 23.2 |
 | Pas COVID | 102,826 | 500,000 | 295,000 | 10.73 | 23.8 |
 
-- **Anulimet bien nga 30.4% (para COVID) në ~23% (gjatë/pas)** — e kundërta e pritshmes (krizë → më pak anulime, jo më shumë). Mund të lidhet me ndryshime në procedurat e vogla gjatë periudhës, ose me vetë mënyrën e raportimit; kërkon vështrim më të afërt në Pjesën II, jo përfundim i nxituar këtu.
-- **Kursimi bie te "Gjatë COVID"** (7.95% kundrejt ~10% para/pas) — i përputhshëm me vështirësitë e furnizimit/çmimet gjatë pandemisë, që ulën hapësirën për oferta më të ulëta se fondi.
+- **Anulimet bien nga 30.4% (para COVID) në ~23% (gjatë/pas)**. Kjo nuk duhet lexuar si efekt i pandemisë: anulimet bien vit pas viti që para COVID-it (33.4%, 35.3%, 27.4%, 23.7%, 21.8% për 2016–2020, [`competition_by_year.csv`](../reports/exploration/competition_by_year.csv)), dhe periudha "Para COVID" përfshin vitet 2016–2017 me anulimet më të larta (si dhe gabimin sistematik të eksportit 2017, `docs/outliers.md` §4.4). Pra dallimi vjen kryesisht nga trendi kohor.
+- **Kursimi bie te "Gjatë COVID"** (7.95% kundrejt ~10% para/pas). Kjo është e përputhshme me vështirësitë e furnizimit dhe rritjen e çmimeve gjatë pandemisë, por është hipotezë: krahasimi nuk kontrollon për vitin, llojin e procedurës apo sektorin.
 - **Fondi dhe vlera fituese rriten vazhdimisht** nga para në pas COVID — pjesërisht inflacion/çmime, pjesërisht më shumë vite në dataset pas 2020.
-- **Sipas periudhës zgjedhore**, dallimet janë të vogla (mediana e fondit 367,000–449,183 lekë, kursimi 9.6–10.6%, anulimet ~27% kudo) — **nuk duket** ndikim i dukshëm i afërsisë me zgjedhjet mbi shumat apo kohën, ndryshe nga sa mund të pritej.
+- **Sipas periudhës zgjedhore**, kursimi (9.6–10.6%) dhe anulimet (~27% kudo) nuk ndryshojnë. Mediana e fondit, përkundrazi, është **18–22% më e lartë** në periudhën parazgjedhore (449,183 lekë kundrejt 367,000–380,000). Kjo nuk mjafton për të folur për efekt zgjedhor: zgjedhjet janë në 2017, 2021 dhe 2025, ndërsa fondet rriten me kohën, prandaj përbërja e viteve mund ta shpjegojë dallimin. Krahasimi duhet bërë brenda të njëjtit vit para se të nxirret përfundim.
 
 ## 2. Pjesa e Tringës: konkurrenca, procedurat dhe fituesit
 

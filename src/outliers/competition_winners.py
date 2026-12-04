@@ -42,7 +42,8 @@ import numpy as np
 import pandas as pd
 
 from src.common.data_loading import DATA_DIR, read_years
-from src.common.outliers import ERROR, RARE, UNCERTAIN, detect, outlier_status, status_counts
+from src.common.outliers import (ERROR, RARE, UNCERTAIN, detect, drop_zero_spread, outlier_status,
+                                 status_counts)
 from src.final.final_dataset import build
 from src.outliers.amounts_time import AMOUNT_ERROR_ABOVE
 from src.values_winners.pca import feature_matrix
@@ -79,30 +80,6 @@ KNN_SAMPLE, KNN_NEIGHBOURS, SEED = 20_000, 5, 42
 
 
 # --- 1. Univariate detection -------------------------------------------------
-
-def drop_zero_spread(values, flags, group):
-    """Turn off the IQR/MAD flags in groups where that spread is 0.
-
-    With discrete counts a single value can cover more than half of a group
-    (e.g. cpv_count = 1); then IQR or MAD is 0 and every other value would be
-    "outside". The method cannot judge such a group, so it flags nothing there.
-    """
-    def iqr(s):
-        return s.quantile(0.75) - s.quantile(0.25)
-
-    def mad(s):
-        return (s - s.median()).abs().median()
-
-    flags = flags.copy()
-    if iqr(values.dropna()) == 0:
-        flags["outlier_iqr_global"] = False
-    if mad(values.dropna()) == 0:
-        flags["outlier_mad_global"] = False
-    by_group = values.groupby(group)
-    flags.loc[by_group.transform(iqr).eq(0), "outlier_iqr_group"] = False
-    flags.loc[by_group.transform(mad).eq(0), "outlier_mad_group"] = False
-    return flags
-
 
 def count_flags(df, column):
     """IQR/MAD flags for one count column (log scale, global and per procedure type)."""

@@ -63,6 +63,32 @@ def detect(df, column, group=None, log=False):
     return flags
 
 
+def drop_zero_spread(values, flags, group):
+    """Turn off the IQR/MAD flags in groups where that spread is 0.
+
+    When a single value covers more than half of a group (e.g. cpv_count = 1,
+    or the same tender duration in most procedures of a type), IQR or MAD is 0
+    and every other value would be "outside". The method cannot judge such a
+    group, so it flags nothing there. `values` must be on the same scale that
+    `detect` used (e.g. log(1 + x)).
+    """
+    def iqr(s):
+        return s.quantile(0.75) - s.quantile(0.25)
+
+    def mad(s):
+        return (s - s.median()).abs().median()
+
+    flags = flags.copy()
+    if iqr(values.dropna()) == 0:
+        flags["outlier_iqr_global"] = False
+    if mad(values.dropna()) == 0:
+        flags["outlier_mad_global"] = False
+    by_group = values.groupby(group)
+    flags.loc[by_group.transform(iqr).eq(0), "outlier_iqr_group"] = False
+    flags.loc[by_group.transform(mad).eq(0), "outlier_mad_group"] = False
+    return flags
+
+
 def is_outlier(flags):
     """True if any method (global or group) flagged the row."""
     return flags.any(axis=1)
