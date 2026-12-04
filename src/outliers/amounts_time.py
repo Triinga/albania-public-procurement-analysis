@@ -2,9 +2,13 @@
 
 Detects outliers with IQR and a robust (MAD) z-score, globally and within
 `Lloji_i_procedures` (small and large procedures have a different scale, so a
-single global threshold would flag almost every large procedure). Separates
-known impossible values from genuine large-but-real values (see
-`src.common.outliers.outlier_status`); nothing is removed, only flagged.
+single global threshold would flag almost every large procedure). The status
+(gabim / e vërtetë por e rrallë / e pasigurt) is decided from the within-group
+flags only, same as src.outliers.competition_winners: a flag that only fires
+globally is itself a false detection caused by scale, not evidence that the
+value is unusual (see `global_vs_group`). Separates known impossible values
+from genuine large-but-real values (see `src.common.outliers.outlier_status`);
+nothing is removed, only flagged.
 
 Also checks the two cases Phase I left for Part II:
 - 26,749 procedures where the contract value differs from the winner value
@@ -98,7 +102,15 @@ def value_fund_scale_error(df):
 
 
 def detect_column(df, column, log):
-    """Outlier flags, status and a one-row-per-status summary for one column."""
+    """Outlier flags, status and a one-row-per-status summary for one column.
+
+    The status (gabim / e vërtetë por e rrallë / e pasigurt) is decided from the
+    within-group flags only, same as src.outliers.competition_winners: a flag
+    that fires only globally is itself a false detection caused by scale (Small
+    Value procedures dominate the global distribution), not evidence that the
+    value is unusual. The global flags are still returned, for the
+    global-vs-group comparison in `global_vs_group`.
+    """
     flags = detect(df, column, group=GROUP, log=log)
     if column in ("Fondi_limit", "Vlera_e_fituesit"):
         impossible = (df[column] > AMOUNT_ERROR_ABOVE) | df[column].le(1) | value_fund_scale_error(df)
@@ -108,8 +120,23 @@ def detect_column(df, column, log):
         impossible = (df[column] < 0) | (df[column] > DURATION_ERROR_ABOVE)
     else:
         impossible = pd.Series(False, index=df.index)
-    status = outlier_status(flags, impossible)
-    return status, status_counts(status, column)
+    group_flags = flags[["outlier_iqr_group", "outlier_mad_group"]]
+    status = outlier_status(group_flags, impossible)
+    return status, status_counts(status, column), flags
+
+
+def global_vs_group(column, flags):
+    """How often a global-only flag would have disagreed with the group-level one."""
+    global_any = flags[["outlier_iqr_global", "outlier_mad_global"]].any(axis=1)
+    group_any = flags[["outlier_iqr_group", "outlier_mad_group"]].any(axis=1)
+    return {
+        "column": column,
+        "flagged_global": int(global_any.sum()),
+        "flagged_within_group": int(group_any.sum()),
+        "global_only (false detection, scale)": int((global_any & ~group_any).sum()),
+        "group_only (hidden by the global scale)": int((group_any & ~global_any).sum()),
+        "both": int((global_any & group_any).sum()),
+    }
 
 
 def contract_vs_winner_value(df):
@@ -178,10 +205,10 @@ def flag_columns(df):
     """
     flags = pd.DataFrame(index=df.index)
     for column in AMOUNT_COLUMNS + TIME_COLUMNS_LOG:
-        status, _ = detect_column(df, column, log=True)
+        status, _, _ = detect_column(df, column, log=True)
         flags[f"outlier_status_{COLUMN_NAMES[column]}"] = status
     for column in TIME_COLUMNS_LINEAR:
-        status, _ = detect_column(df, column, log=False)
+        status, _, _ = detect_column(df, column, log=False)
         flags[f"outlier_status_{COLUMN_NAMES[column]}"] = status
 
     contract_status, _ = contract_vs_winner_value(df)
@@ -204,18 +231,22 @@ def main():
     raw = read_years(folder)
     df, _ = build(raw)
 
-    statuses, summaries = {}, []
+    statuses, summaries, comparison = {}, [], []
     for column in AMOUNT_COLUMNS:
-        statuses[column], summary = detect_column(df, column, log=True)
+        statuses[column], summary, flags = detect_column(df, column, log=True)
         summaries.append(summary)
+        comparison.append(global_vs_group(column, flags))
     for column in TIME_COLUMNS_LOG:
-        statuses[column], summary = detect_column(df, column, log=True)
+        statuses[column], summary, flags = detect_column(df, column, log=True)
         summaries.append(summary)
+        comparison.append(global_vs_group(column, flags))
     for column in TIME_COLUMNS_LINEAR:
-        statuses[column], summary = detect_column(df, column, log=False)
+        statuses[column], summary, flags = detect_column(df, column, log=False)
         summaries.append(summary)
+        comparison.append(global_vs_group(column, flags))
 
     outlier_summary = pd.concat(summaries, ignore_index=True)
+    global_vs_group_summary = pd.DataFrame(comparison)
     contract_status, contract_summary = contract_vs_winner_value(df)
     late = late_publications_phase2(df)
     _, savings_transform_summary, savings_counts = transform_savings(df)
@@ -224,6 +255,7 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     outlier_summary.to_csv(OUT_DIR / "amounts_time_outlier_summary.csv", index=False)
+    global_vs_group_summary.to_csv(OUT_DIR / "amounts_time_global_vs_group.csv", index=False)
     contract_summary.to_csv(OUT_DIR / "contract_vs_winner_value.csv", index=False)
     late.to_csv(OUT_DIR / "late_publications_phase2.csv", index=False)
     savings_counts.to_csv(OUT_DIR / "savings_transformation_counts.csv", index=False)
@@ -233,6 +265,8 @@ def main():
     with pd.option_context("display.width", 200, "display.max_rows", 200):
         print("Outliers (amounts and time), by column and status:")
         print(outlier_summary.to_string(index=False))
+        print("\nGlobal vs within-group flags:")
+        print(global_vs_group_summary.to_string(index=False))
         print(f"\nContract value vs winner value ({int((contract_status.notna()).sum()):,} differ):")
         print(contract_summary.to_string(index=False))
         print(f"\nPublished later than February of the next year, after cleaning ({len(late)}):")

@@ -25,7 +25,7 @@ Asnjë rresht nuk fshihet apo ndryshohet; `outlier_status` shtohet si kolonë e 
 
 ## 2. Pjesa e Semine: shumat dhe koha
 
-Kolonat: `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontrates` (log), `ditet_publikim_hapje`, `kohezgjatja_e_tenderit` (log), `ditet_nga_zgjedhjet` (shkallë origjinale).
+Kolonat: `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontrates` (log), `ditet_publikim_hapje`, `kohezgjatja_e_tenderit` (log), `ditet_nga_zgjedhjet` (shkallë origjinale). Statusi (siç e thotë seksioni 1) vendoset nga flag-et **brenda llojit** të procedurës; flag-et globale ruhen vetëm për krahasim ([`amounts_time_global_vs_group.csv`](../reports/outliers/amounts_time_global_vs_group.csv)), njësoj si te pjesa e Tringës (§4.2a) — një flag që del vetëm globalisht është vetë zbulim jo i saktë nga shkalla, jo provë se vlera është e pazakontë.
 
 ### 2.1 Pragu i "gabim" për shumat
 
@@ -189,7 +189,7 @@ $$D^2(x) = (x - \mu)^\top \Sigma^{-1} (x - \mu)$$
 | **e vërtetë por e rrallë** (të dyja e shënojnë) | 6,668 |
 | **e pasigurt** (vetëm njëra e shënon) | 2,890 |
 
-Të **5,985** gabimet e njohura dalin përjashtuese edhe nga Mahalanobis (100%), pra metoda i gjen gabimet që dihen pa iu thënë paraprakisht.
+Të **5,985** gabimet e njohura dalin përjashtuese edhe nga Mahalanobis (100%) — por kjo **nuk** është konfirmim i pavarur: vetë rregulli (×100/×1,000) u nxor duke parë grumbullin e dytë të D² (shih më sipër), kështu që Mahalanobis-i "e di" tashmë se këto pika janë ekstreme përpara se t'i shënojë. Provat vërtet të pavarura janë dy: (1) kulmi i qartë te saktësisht ×1,000 në `value_fund_ratio.csv`, që nuk varet nga Mahalanobis fare; (2) kontrolli me KNN më poshtë, që i gjen 6.2× më shumë se rastësia duke përdorur një ide krejt tjetër (dendësi lokale, jo distancë nga qendra).
 
 **Interpretimi i numrit të përjashtuesve:** me shpërndarje normale shumëdimensionale do të prisnim 0.1% mbi prag (~200 procedura), ndërsa gjejmë 6.9%. Kjo **nuk** do të thotë 6.9% gabime. Tregon që të dhënat nuk janë normale: numrat e ofertave janë diskretë, shumat kanë bisht të gjatë edhe pas log-ut dhe `qualified_offer_share` grumbullohet në 0 dhe 1. Prandaj pragu χ² përdoret si **kriter seleksionimi**. Vendimi përfundimtar merret nga kombinimi global/grup dhe nga gabimet e njohura, jo vetëm nga D².
 

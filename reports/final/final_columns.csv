@@ -83,9 +83,9 @@ PC3,final: PCA,float64,201837,27.34
 PC4,final: PCA,float64,201837,27.34
 PC5,final: PCA,float64,201837,27.34
 PC6,final: PCA,float64,201837,27.34
-outlier_status_fondi_limit,final: Phase II outlier flags,category,27238,90.19
-outlier_status_vlera_fituese,final: Phase II outlier flags,category,19799,92.87
-outlier_status_vlera_kontrate,final: Phase II outlier flags,category,3793,98.63
+outlier_status_fondi_limit,final: Phase II outlier flags,category,14575,94.75
+outlier_status_vlera_fituese,final: Phase II outlier flags,category,10695,96.15
+outlier_status_vlera_kontrate,final: Phase II outlier flags,category,3612,98.7
 outlier_status_ditet_publikim_hapje,final: Phase II outlier flags,category,3752,98.65
 outlier_status_kohezgjatja_tenderit,final: Phase II outlier flags,category,50176,81.94
 outlier_status_ditet_nga_zgjedhjet,final: Phase II outlier flags,category,1469,99.47
