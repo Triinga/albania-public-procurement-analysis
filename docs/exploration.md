@@ -1,6 +1,6 @@
 # Eksplorimi i të dhënave (Faza II)
 
-> Statistika përmbledhëse (univariante) dhe statistika multivariante. Seksioni 1 mbulon shumat dhe kohën, seksioni 2 konkurrencën, procedurat dhe fituesit.
+> Eksplorimi i të dhënave (*Exploratory Data Analysis*, EDA): statistika përmbledhëse (univariante) dhe statistika multivariante. Seksioni 1 mbulon shumat dhe kohën, seksioni 2 konkurrencën, procedurat dhe fituesit.
 
 ## 1. Shumat dhe koha
 
