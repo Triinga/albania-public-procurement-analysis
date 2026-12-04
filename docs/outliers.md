@@ -37,7 +37,7 @@ Kolonat: `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontr
 
 Shkalla midis shumës më të madhe reale (~39 miliardë) dhe vlerave "35,000 miliardë" (të njohura tashmë si të pamundura te Faza I, `docs/values_winners.md`) është ~900×, pra **100 miliardë lekë** (~1 miliard euro) e ndan qartë njërën grup nga tjetri, pa prekur asnjë shumë reale, pavarësisht sa e madhe. Të njëjtin prag (me kuptim: kohëzgjatje negative ose mbi 10 vjet) e përdor edhe për kohën.
 
-**Shtesë, për konsistencë me seksionin 4.5 (detektimi multivariant):** detektimi multivariant zbuloi se `Vlera_e_fituesit` **≥100 herë** ose **≤1/100** e `Fondi_limit` është gabim njësie/decimali (shih arsyetimin te 4.5), jo thjesht shumë e rrallë e vërtetë. Pa këtë rregull, 5,984 procedura do të dilnin "e vërtetë por e rrallë" te detektimi univariant i shumave, ndërsa "gabim" te detektimi multivariant — dy kontrollet do të mospërputheshin për të njëjtat procedura. Prandaj `Fondi_limit`/`Vlera_e_fituesit` tani përdorin të njëjtin rregull (`SCALE_ERROR_FACTOR = 100`), plus vlerat ≤ 1 lek (tashmë "logjikisht të pamundura" te Faza I):
+**Shtesë, për konsistencë me seksionin 4.5 (detektimi multivariant):** detektimi multivariant zbuloi se `Vlera_e_fituesit` **≥100 herë** ose **≤1/100** e `Fondi_limit` është gabim shkalle (shih arsyetimin te 4.5: mbi ×100 fondi është shënuar në mijëra lekë, nën ×1/100 vlera fituese është një numër i pakuptimtë), jo shumë e rrallë e vërtetë. Pa këtë rregull, 5,984 procedura do të dilnin "e vërtetë por e rrallë" te detektimi univariant i shumave, ndërsa "gabim" te detektimi multivariant — dy kontrollet do të mospërputheshin për të njëjtat procedura. Prandaj `Fondi_limit`/`Vlera_e_fituesit` tani përdorin të njëjtin rregull (`SCALE_ERROR_FACTOR = 100`), plus vlerat ≤ 1 lek (tashmë "logjikisht të pamundura" te Faza I):
 
 | Kolona | gabim (para shtesës) | gabim (pas shtesës) |
 |---|---|---|
@@ -171,11 +171,11 @@ $$D^2(x) = (x - \mu)^\top \Sigma^{-1} (x - \mu)$$
   |---|---|
   | 0.1 – 3.2 (zona normale) | 194,365 (96.3%) |
   | 10 – 100 | 204 |
-  | **316 – 1,000** (vlerë e shënuar në lekë, fondi në mijëra, ose anasjelltas) | **1,340** |
+  | **316 – 1,000** (fondi i shënuar në mijëra lekë, vlera fituese në lekë) | **1,340** |
   | ≥ 100 gjithsej | 1,614 |
   | ≤ 1/100 | 4,323 |
 
-  Asnjë fitues nuk fiton realisht me 1,000 herë fondin, dhe as me 1% të tij. Kulmi te saktësisht ×1000 tregon gabim njësie. Pa këtë rregull, këto procedura do të dilnin "e vërtetë por e rrallë", pra si zbulime jo të sakta në drejtimin tjetër, ku gabimi merret për vlerë reale. Rregulli i përket edhe pjesës së shumave (5,178 rastet "vlera mbi fondin"), prandaj duhet të përdoret e njëjta logjikë edhe aty.
+  **Dy lloje gabimesh** (grafiku fond–vlerë në notebook, §1.4): (1) **≥ ×100**: grumbull paralel me diagonalen te ×1,000, me fonde shumë të vogla (≈30–1,000 lekë) dhe vlerë fituese normale, pra **fondi** është shënuar në mijëra lekë; ky është gabim njësie. (2) **≤ ×1/100**: kryesisht një brez horizontal me vlerë fituese ≈1–100 lekë, pavarësisht nga fondi; brezi nuk është paralel me diagonalen, prandaj nuk është konvertim njësie, por **vlerë fituese** e pakuptimtë. Mes ×1/100 dhe ×1/1,000 pikat janë të shpërndara pa model, dhe disa nga këto raste mund të jenë reale (p.sh. lote ose marrëveshje kuadër): pragu ×1/100 kalon nëpër një zonë të vazhdueshme. **Pse pragu ×100 dhe jo ×10:** në grafik duken edhe vija të zbehta paralele te ×10 dhe ×1/10 (ka gjasa të jenë gabime me një shifër dhjetore), por në atë shkallë një çmim real nuk dallohet dot nga gabimi; prandaj ato mbeten si vlera dhe pragu kap vetëm rastet e qarta. Asnjë rresht nuk fshihet, vetëm shënohet. Pa këtë rregull, këto procedura do të dilnin "e vërtetë por e rrallë", pra si zbulime jo të sakta në drejtimin tjetër, ku gabimi merret për vlerë reale. I njëjti rregull përdoret edhe te shumat (§2.1).
 - **Globalisht dhe brenda llojit të procedurës**, njësoj si te univariantja. Llojet me më pak se 1,000 rreshta përdorin flag-un global.
 
 | | Procedura |
