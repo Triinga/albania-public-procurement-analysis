@@ -74,7 +74,7 @@ MIN_GROUP_ROWS = 1000
 # The cancellation contradictions with a signed contract are almost all from
 # one export year, so they are a recording error of that year, not behaviour.
 SYSTEMATIC_YEAR = 2017
-# Winner value this many times above (or below) the fund limit = unit/decimal error.
+# Winner value this many times above (or below) the fund limit = scale error.
 SCALE_ERROR_FACTOR = 100
 KNN_SAMPLE, KNN_NEIGHBOURS, SEED = 20_000, 5, 42
 
@@ -283,9 +283,9 @@ def amount_errors(df):
     - the amounts threshold of src.outliers.amounts_time (above 100 billion lek) and the values <= 1 lek (Phase I);
     - a winner value 100 times above or below the fund limit. The ratio
       value/fund is 0.1-3.2 for 96% of procedures; beyond a factor of 100 the
-      values sit in separate clusters (a peak at exactly x1000, i.e. one amount
-      entered in thousands of lek), so they are a unit or decimal error, not a
-      real price. See docs/outliers.md, section 4.5.
+      values sit in separate clusters: above, a peak at exactly x1000 (the fund
+      entered in thousands of lek); below, winner values of about 1-100 lek
+      whatever the fund. Neither is a real price. See docs/outliers.md, section 4.5.
     """
     amounts = df[["Fondi_limit", "Vlera_e_fituesit"]]
     ratio = df["Vlera_e_fituesit"] / df["Fondi_limit"].where(df["Fondi_limit"] > 1)

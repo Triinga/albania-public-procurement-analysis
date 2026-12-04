@@ -72,8 +72,9 @@ GROUP = "Lloji_i_procedures"
 AMOUNT_ERROR_ABOVE = 1e11  # 100 billion lek (~ EUR 1 billion)
 DURATION_ERROR_ABOVE = 3650  # 10 years; Phase I's cleaning already caps this near 440 days
 
-# A winner value 100x above or below the fund limit is a unit/decimal error, not
-# a real price (same rule and threshold as src.outliers.competition_winners'
+# A winner value 100x above or below the fund limit is a scale error, not a real
+# price: above, the fund was entered in thousands of lek; below, the winner value
+# is a meaningless small number (same rule and threshold as src.outliers.competition_winners'
 # multivariate detection, which found a clear peak at exactly x1000 in the
 # ratio; see docs/outliers.md section 4.5). Without this, these rows pass as
 # "e vërtetë por e rrallë" here even though the other module already treats
@@ -96,7 +97,7 @@ SAVINGS_PCT_ERROR_ABOVE = 1000
 
 
 def value_fund_scale_error(df):
-    """Winner value 100x above or below the fund limit (unit/decimal error)."""
+    """Winner value 100x above or below the fund limit (scale error)."""
     ratio = df["Vlera_e_fituesit"] / df["Fondi_limit"].where(df["Fondi_limit"] > 1)
     return (ratio.ge(SCALE_ERROR_FACTOR) | ratio.le(1 / SCALE_ERROR_FACTOR)).fillna(False)
 
