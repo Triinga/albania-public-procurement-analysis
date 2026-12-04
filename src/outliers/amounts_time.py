@@ -1,4 +1,4 @@
-"""Phase II, Semine's columns: outlier detection for the amounts and the time columns.
+"""Phase II: outlier detection for the amounts and the time columns.
 
 Detects outliers with IQR and a robust (MAD) z-score, globally and within
 `Lloji_i_procedures` (small and large procedures have a different scale, so a
@@ -39,7 +39,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.common.data_loading import DATA_DIR, read_years
-from src.common.outliers import detect, outlier_status, status_counts
+from src.common.outliers import detect, drop_zero_spread, log_safe, outlier_status, status_counts
 from src.common.transform import describe_transformation, min_max, signed_log_transform, summarize, z_score
 from src.final.final_dataset import build
 from src.time_integration.quality import late_publication
@@ -110,8 +110,16 @@ def detect_column(df, column, log):
     Value procedures dominate the global distribution), not evidence that the
     value is unusual. The global flags are still returned, for the
     global-vs-group comparison in `global_vs_group`.
+
+    Groups where IQR or MAD is 0 are not judged by that method
+    (`src.common.outliers.drop_zero_spread`, same as for the counts): when more
+    than half of a procedure type has the same duration (or the same number of
+    days from publication to opening), IQR or MAD is 0 there and every other
+    value would otherwise be flagged.
     """
     flags = detect(df, column, group=GROUP, log=log)
+    values = log_safe(df[column]) if log else df[column]
+    flags = drop_zero_spread(values, flags, df[GROUP])
     if column in ("Fondi_limit", "Vlera_e_fituesit"):
         impossible = (df[column] > AMOUNT_ERROR_ABOVE) | df[column].le(1) | value_fund_scale_error(df)
     elif column in AMOUNT_COLUMNS:

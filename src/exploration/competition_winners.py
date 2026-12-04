@@ -1,4 +1,4 @@
-"""Phase II, Tringa's columns: exploration of competition, procedures and winners.
+"""Phase II: exploration of competition, procedures and winners.
 
 Univariate (summary statistics):
 - frequency tables of the categorical columns (procedure type, contract type,

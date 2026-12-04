@@ -1,4 +1,4 @@
-"""Phase II, Semine's columns: exploration of the amounts and the time columns.
+"""Phase II: exploration of the amounts and the time columns.
 
 Univariate (summary statistics):
 - mean, median, standard deviation, quartiles, skewness and kurtosis of the

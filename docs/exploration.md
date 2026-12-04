@@ -1,12 +1,12 @@
 # Eksplorimi i të dhënave (Faza II)
 
-> Statistika përmbledhëse (univariante) dhe statistika multivariante. Çdo pjesë e shkruan seksionin e vet: Semine për shumat dhe kohën, Tringa për konkurrencën, procedurat dhe fituesit.
+> Statistika përmbledhëse (univariante) dhe statistika multivariante. Seksioni 1 mbulon shumat dhe kohën, seksioni 2 konkurrencën, procedurat dhe fituesit.
 
-## 1. Pjesa e Semines: shumat dhe koha
+## 1. Shumat dhe koha
 
 > Kodi: [`src/exploration/amounts_time.py`](../src/exploration/amounts_time.py) · Ekzekutimi: `python -m src.outliers.amounts_time`, pastaj `python -m src.exploration.amounts_time` · Raportet: [`reports/exploration/`](../reports/exploration/) (skedarët `summary_statistics_amounts_time`, `correlation_*_9_features`, `amounts_time_by_covid`, `amounts_time_by_election_period`)
 
-Kolonat: `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontrates`, `kursimi`, `kursimi_pct`, `ditet_publikim_hapje`, `kohezgjatja_e_tenderit`, `ditet_nga_zgjedhjet`. Statistikat jepen për **të gjitha** procedurat dhe **pa gabimet e njohura** (seksioni 2.1 i `docs/outliers.md`: shuma mbi 100 miliardë, ≤ 1 lek, gabimi i shkallës ×100, ose `|kursimi_pct| > 1000%`) — i njëjti ndarje si te pjesa e Tringës, në vend të fshirjes së rreshtave.
+Kolonat: `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontrates`, `kursimi`, `kursimi_pct`, `ditet_publikim_hapje`, `kohezgjatja_e_tenderit`, `ditet_nga_zgjedhjet`. Statistikat jepen për **të gjitha** procedurat dhe **pa gabimet e njohura** (seksioni 2.1 i `docs/outliers.md`: shuma mbi 100 miliardë, ≤ 1 lek, gabimi i shkallës ×100, ose `|kursimi_pct| > 1000%`) — e njëjta ndarje si te seksioni 2, në vend të fshirjes së rreshtave.
 
 ### 1.1 Statistika përmbledhëse
 
@@ -19,13 +19,13 @@ Shembull, `Fondi_limit` dhe `Vlera_e_fituesit` (klasike + të forta, lista e plo
 | `Vlera_e_fituesit` | Të gjitha | 220,382 | 163M | 234,900 | 469.4 |
 | `Vlera_e_fituesit` | Pa gabimet | 214,202 | 4.6M | 242,000 | 255.6 |
 
-Mesatarja e `Vlera_e_fituesit` bie nga 163 milionë në 4.6 milionë lekë kur hiqen gabimet e shkallës — tregon sa fort e shtrembërojnë 5,993 rastet mesataren (mediana, përkundrazi, lëviz fare pak: 234,900 → 242,000, sepse është e fortë ndaj tyre). Asimetria e lartë (edhe pas largimit të gabimeve) është e pritshme te shumat në lekë; trajtohet në Pjesën II me transformimin log/log të shenjuar (`docs/outliers.md` §2.4).
+Mesatarja e `Vlera_e_fituesit` bie nga 163 milionë në 4.6 milionë lekë kur hiqen gabimet e shkallës — tregon sa fort e shtrembërojnë 5,993 rastet mesataren (mediana, përkundrazi, lëviz fare pak: 234,900 → 242,000, sepse është e fortë ndaj tyre). Asimetria e lartë (edhe pas largimit të gabimeve) është e pritshme te shumat në lekë; trajtohet me transformimin log/log të shenjuar (`docs/outliers.md` §2.4).
 
 ### 1.2 Matrica e korrelacionit (9 vetitë e PCA-së)
 
 Mbi të njëjtat 9 veti dhe 201,837 procedura si PCA-ja (`src.values_winners.pca.feature_matrix`: fondi, vlera, 2 kohëzgjatje, ditët nga zgjedhjet, 2 numra ofertash, pjesa e kualifikuar, `cpv_count`), Pearson (me dhe pa gabimet e njohura) dhe Spearman. Matricat e plota: [`correlation_pearson_9_features.csv`](../reports/exploration/correlation_pearson_9_features.csv), [`correlation_spearman_9_features.csv`](../reports/exploration/correlation_spearman_9_features.csv); çiftet e renditura sipas forcës: [`correlation_pairs_9_features.csv`](../reports/exploration/correlation_pairs_9_features.csv).
 
-**Gjetja kryesore:** `Fondi_limit` ↔ `Vlera_e_fituesit` ka **Spearman 0.904** mbi **të gjitha** procedurat (pa hequr asgjë) — lidhje e fortë dhe e vërtetuar, sepse rangjet nuk ndikohen nga disa mijëra raste ekstreme. Pearson, në krahasim, del vetëm **0.718** mbi të gjitha procedurat, pikërisht sepse ndikohet shumë nga ~6,000 rastet me gabim shkalle (fond/vlerë me faktor ~100× ose ~1000×, §2.1). Pearson pa ato raste rritet në **0.983**, por kjo shifër duhet lexuar me kujdes: heqja e pikave larg diagonales fond–vlerë e rrit Pearson-in pothuajse me përkufizim, prandaj **Spearman 0.904 (mbi të gjitha të dhënat) është prova kryesore**, jo 0.983. Kjo tregon pse rregulli i gabimit të shkallës (i përbashkët me Tringën, §2.1) ishte i nevojshëm për analizat që përdorin Pearson, edhe pse lidhja e vërtetë ishte e dukshme edhe pa të (në Spearman).
+**Gjetja kryesore:** `Fondi_limit` ↔ `Vlera_e_fituesit` ka **Spearman 0.904** mbi **të gjitha** procedurat (pa hequr asgjë) — lidhje e fortë dhe e vërtetuar, sepse rangjet nuk ndikohen nga disa mijëra raste ekstreme. Pearson, në krahasim, del vetëm **0.718** mbi të gjitha procedurat, pikërisht sepse ndikohet shumë nga ~6,000 rastet me gabim shkalle (fond/vlerë me faktor ~100× ose ~1000×, §2.1). Pearson pa ato raste rritet në **0.983**, por kjo shifër duhet lexuar me kujdes: heqja e pikave larg diagonales fond–vlerë e rrit Pearson-in pothuajse me përkufizim, prandaj **Spearman 0.904 (mbi të gjitha të dhënat) është prova kryesore**, jo 0.983. Kjo tregon pse rregulli i gabimit të shkallës (i përbashkët me detektimin multivariant, `docs/outliers.md` §2.1) ishte i nevojshëm për analizat që përdorin Pearson, edhe pse lidhja e vërtetë ishte e dukshme edhe pa të (në Spearman).
 
 Çifte të tjera të forta: `Numri_i_ofertave_te_dorezuara` ↔ `_kualifikuara` (0.86, siç dihej nga PCA-ja, `docs/values_winners.md` §8.1), `Fondi_limit`/`Vlera_e_fituesit` ↔ `kohezgjatja_e_tenderit` (~0.6, tenderët më të mëdhenj zgjasin më shumë). Pearson dhe Spearman bien afërsisht dakord kudo (dallimi më i madh është te `Fondi_limit`↔`Vlera_e_fituesit`, 0.185, pikërisht sepse Pearson prekej nga bishti i gjatë edhe pas log-ut).
 
@@ -39,12 +39,12 @@ Mbi të njëjtat 9 veti dhe 201,837 procedura si PCA-ja (`src.values_winners.pca
 | Gjatë COVID | 41,212 | 400,000 | 275,000 | **7.95** | 23.2 |
 | Pas COVID | 102,826 | 500,000 | 295,000 | 10.73 | 23.8 |
 
-- **Anulimet bien nga 30.4% (para COVID) në ~23% (gjatë/pas)** — e kundërta e pritshmes (krizë → më pak anulime, jo më shumë). Mund të lidhet me ndryshime në procedurat e vogla gjatë periudhës, ose me vetë mënyrën e raportimit; kërkon vështrim më të afërt në Pjesën II, jo përfundim i nxituar këtu.
-- **Kursimi bie te "Gjatë COVID"** (7.95% kundrejt ~10% para/pas) — i përputhshëm me vështirësitë e furnizimit/çmimet gjatë pandemisë, që ulën hapësirën për oferta më të ulëta se fondi.
+- **Anulimet bien nga 30.4% (para COVID) në ~23% (gjatë/pas)**. Kjo nuk duhet lexuar si efekt i pandemisë: anulimet bien vit pas viti që para COVID-it (33.4%, 35.3%, 27.4%, 23.7%, 21.8% për 2016–2020, [`competition_by_year.csv`](../reports/exploration/competition_by_year.csv)), dhe periudha "Para COVID" përfshin vitet 2016–2017 me anulimet më të larta (si dhe gabimin sistematik të eksportit 2017, `docs/outliers.md` §4.4). Pra dallimi vjen kryesisht nga trendi kohor.
+- **Kursimi bie te "Gjatë COVID"** (7.95% kundrejt ~10% para/pas). Kjo është e përputhshme me vështirësitë e furnizimit dhe rritjen e çmimeve gjatë pandemisë, por është hipotezë: krahasimi nuk kontrollon për vitin, llojin e procedurës apo sektorin.
 - **Fondi dhe vlera fituese rriten vazhdimisht** nga para në pas COVID — pjesërisht inflacion/çmime, pjesërisht më shumë vite në dataset pas 2020.
-- **Sipas periudhës zgjedhore**, dallimet janë të vogla (mediana e fondit 367,000–449,183 lekë, kursimi 9.6–10.6%, anulimet ~27% kudo) — **nuk duket** ndikim i dukshëm i afërsisë me zgjedhjet mbi shumat apo kohën, ndryshe nga sa mund të pritej.
+- **Sipas periudhës zgjedhore**, kursimi (9.6–10.6%) dhe anulimet (~27% kudo) nuk ndryshojnë. Mediana e fondit, përkundrazi, është **18–22% më e lartë** në periudhën parazgjedhore (449,183 lekë kundrejt 367,000–380,000). Kjo nuk mjafton për të folur për efekt zgjedhor: zgjedhjet janë në 2017, 2021 dhe 2025, ndërsa fondet rriten me kohën, prandaj përbërja e viteve mund ta shpjegojë dallimin. Krahasimi duhet bërë brenda të njëjtit vit para se të nxirret përfundim.
 
-## 2. Pjesa e Tringës: konkurrenca, procedurat dhe fituesit
+## 2. Konkurrenca, procedurat dhe fituesit
 
 > Kodi: [`src/exploration/competition_winners.py`](../src/exploration/competition_winners.py) · Ekzekutimi: `python -m src.outliers.competition_winners`, pastaj `python -m src.exploration.competition_winners` · Raportet: [`reports/exploration/`](../reports/exploration/)
 
