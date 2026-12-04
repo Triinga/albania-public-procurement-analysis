@@ -1,6 +1,6 @@
 # Detektimi i përjashtuesve (Faza II)
 
-> Kodi: [`src/common/outliers.py`](../src/common/outliers.py) (i përbashkët), [`src/outliers/amounts_time.py`](../src/outliers/amounts_time.py) (Semine), [`src/outliers/competition_winners.py`](../src/outliers/competition_winners.py) (Tringa) · Ekzekutimi: `python -m src.outliers.amounts_time`, `python -m src.outliers.competition_winners` · Raportet: [`reports/outliers/`](../reports/outliers/)
+> Kodi: [`src/common/outliers.py`](../src/common/outliers.py) (i përbashkët), [`src/outliers/amounts_time.py`](../src/outliers/amounts_time.py) (shumat dhe koha), [`src/outliers/competition_winners.py`](../src/outliers/competition_winners.py) (konkurrenca, procedurat dhe fituesit) · Ekzekutimi: `python -m src.outliers.amounts_time`, `python -m src.outliers.competition_winners` · Raportet: [`reports/outliers/`](../reports/outliers/)
 
 ## 1. Metoda (e përbashkët për të dyja pjesët)
 
@@ -23,9 +23,9 @@ Të dyja llogariten **globalisht** dhe **brenda `Lloji_i_procedures`** (procedur
 
 Asnjë rresht nuk fshihet apo ndryshohet; `outlier_status` shtohet si kolonë e re.
 
-## 2. Pjesa e Semine: shumat dhe koha
+## 2. Shumat dhe koha
 
-Kolonat: `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontrates` (log), `ditet_publikim_hapje`, `kohezgjatja_e_tenderit` (log), `ditet_nga_zgjedhjet` (shkallë origjinale). Statusi (siç e thotë seksioni 1) vendoset nga flag-et **brenda llojit** të procedurës; flag-et globale ruhen vetëm për krahasim ([`amounts_time_global_vs_group.csv`](../reports/outliers/amounts_time_global_vs_group.csv)), njësoj si te pjesa e Tringës (§4.2a) — një flag që del vetëm globalisht është vetë zbulim jo i saktë nga shkalla, jo provë se vlera është e pazakontë. Po ashtu, në grupet ku IQR ose MAD = 0 (më shumë se gjysma e procedurave të një lloji kanë të njëjtën kohëzgjatje ose të njëjtin numër ditësh publikim–hapje), ajo metodë nuk gjykon dhe nuk shënon asgjë (`drop_zero_spread`, i njëjti funksion si te §4.2b). Pa këtë, IQR = 0 do ta shënonte çdo vlerë tjetër si përjashtuese, Në versionin e mëparshëm `kohezgjatja_e_tenderit` kishte 50,176 procedura (18%) të shënuara brenda llojit, por vetëm 99 globalisht, dhe 45,506 prej tyre "e pasigurt" (vetëm IQR i shënonte, sepse MAD = 0), që është pikërisht shenja e këtij efekti. Pas rregullimit: 7,085 procedura (2.6%), nga të cilat 4,670 "e vërtetë por e rrallë" (të njëjtat si më parë, sepse aty të dyja metodat bien dakord) dhe 2,415 "e pasigurt". Te `ditet_publikim_hapje` rastet "e pasigurt" bien nga 3,752 në 404. Kufizimi: brenda një grupi me shpërndarje zero nuk kapet as një vlerë vërtet ekstreme; vlerat e pamundura (kohëzgjatje negative ose mbi 10 vjet) kapen gjithsesi nga rregulli i "gabim".
+Kolonat: `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontrates` (log), `ditet_publikim_hapje`, `kohezgjatja_e_tenderit` (log), `ditet_nga_zgjedhjet` (shkallë origjinale). Statusi (siç e thotë seksioni 1) vendoset nga flag-et **brenda llojit** të procedurës; flag-et globale ruhen vetëm për krahasim ([`amounts_time_global_vs_group.csv`](../reports/outliers/amounts_time_global_vs_group.csv)), njësoj si te konkurrenca dhe fituesit (§4.2a) — një flag që del vetëm globalisht është vetë zbulim jo i saktë nga shkalla, jo provë se vlera është e pazakontë. Po ashtu, në grupet ku IQR ose MAD = 0 (më shumë se gjysma e procedurave të një lloji kanë të njëjtën kohëzgjatje ose të njëjtin numër ditësh publikim–hapje), ajo metodë nuk gjykon dhe nuk shënon asgjë (`drop_zero_spread`, i njëjti funksion si te §4.2b). Pa këtë, IQR = 0 do ta shënonte çdo vlerë tjetër si përjashtuese, Në versionin e mëparshëm `kohezgjatja_e_tenderit` kishte 50,176 procedura (18%) të shënuara brenda llojit, por vetëm 99 globalisht, dhe 45,506 prej tyre "e pasigurt" (vetëm IQR i shënonte, sepse MAD = 0), që është pikërisht shenja e këtij efekti. Pas rregullimit: 7,085 procedura (2.6%), nga të cilat 4,670 "e vërtetë por e rrallë" (të njëjtat si më parë, sepse aty të dyja metodat bien dakord) dhe 2,415 "e pasigurt". Te `ditet_publikim_hapje` rastet "e pasigurt" bien nga 3,752 në 404. Kufizimi: brenda një grupi me shpërndarje zero nuk kapet as një vlerë vërtet ekstreme; vlerat e pamundura (kohëzgjatje negative ose mbi 10 vjet) kapen gjithsesi nga rregulli i "gabim".
 
 ### 2.1 Pragu i "gabim" për shumat
 
@@ -37,7 +37,7 @@ Kolonat: `Fondi_limit`, `Vlera_e_fituesit`, `Vlera_e_fituesit_ne_lidhjen_e_kontr
 
 Shkalla midis shumës më të madhe reale (~39 miliardë) dhe vlerave "35,000 miliardë" (të njohura tashmë si të pamundura te Faza I, `docs/values_winners.md`) është ~900×, pra **100 miliardë lekë** (~1 miliard euro) e ndan qartë njërën grup nga tjetri, pa prekur asnjë shumë reale, pavarësisht sa e madhe. Të njëjtin prag (me kuptim: kohëzgjatje negative ose mbi 10 vjet) e përdor edhe për kohën.
 
-**Shtesë, për konsistencë me seksionin 4.5 (Tringa):** detektimi multivariant zbuloi se `Vlera_e_fituesit` **≥100 herë** ose **≤1/100** e `Fondi_limit` është gabim njësie/decimali (shih arsyetimin te 4.5), jo thjesht shumë e rrallë e vërtetë. Pa këtë rregull, 5,984 procedura do të dilnin "e vërtetë por e rrallë" te kjo pjesë, ndërsa "gabim" te pjesa e Tringës — dy pjesët do të mospërputheshin për të njëjtat procedura. Prandaj `Fondi_limit`/`Vlera_e_fituesit` tani përdorin të njëjtin rregull (`SCALE_ERROR_FACTOR = 100`), plus vlerat ≤ 1 lek (tashmë "logjikisht të pamundura" te Faza I):
+**Shtesë, për konsistencë me seksionin 4.5 (detektimi multivariant):** detektimi multivariant zbuloi se `Vlera_e_fituesit` **≥100 herë** ose **≤1/100** e `Fondi_limit` është gabim njësie/decimali (shih arsyetimin te 4.5), jo thjesht shumë e rrallë e vërtetë. Pa këtë rregull, 5,984 procedura do të dilnin "e vërtetë por e rrallë" te detektimi univariant i shumave, ndërsa "gabim" te detektimi multivariant — dy kontrollet do të mospërputheshin për të njëjtat procedura. Prandaj `Fondi_limit`/`Vlera_e_fituesit` tani përdorin të njëjtin rregull (`SCALE_ERROR_FACTOR = 100`), plus vlerat ≤ 1 lek (tashmë "logjikisht të pamundura" te Faza I):
 
 | Kolona | gabim (para shtesës) | gabim (pas shtesës) |
 |---|---|---|
@@ -73,15 +73,15 @@ Faza I i la këto dy kolona të patransformuara, sepse `kursimi_pct` shkon deri 
 
 **Si:** `kursimi` dhe `kursimi_pct` mund të jenë negative (fitues mbi fond), ndaj nuk përdoret `log(1+x)` (kërkon x ≥ 0, siç e dokumenton `src.common.transform.log_transform`) por **log i shenjuar**: `sign(x) · log(1 + |x|)` (`signed_log_transform`), pastaj min-max dhe z-score, njësoj si për shumat. Rezultati: asimetria (skew) bie nga 75 në -2.75 (`kursimi`) dhe nga -16.6 në -1.1 (`kursimi_pct`). Kolonat origjinale `kursimi`/`kursimi_pct` nuk ndryshohen; rreshtat e pamundur marrin `NaN` te kolonat e reja dhe shënohen te `kursimi_impossible`. Raportet: [`savings_transformation_counts.csv`](../reports/outliers/savings_transformation_counts.csv), [`savings_transformation_summary.csv`](../reports/outliers/savings_transformation_summary.csv).
 
-## 3. Si vazhdon Tringa
+## 3. Rregullat e përbashkëta
 
-Për pjesën e saj (oferta, `cpv_count`, kontratat për fitues — detektim univariant, plus detektimi multivariant mbi 9 vetitë e PCA-së me distancën Mahalanobis), e njëjta logjikë:
-1. Përdor `src.common.outliers.detect` (dhe `outlier_status`) në vend të një metode të re — kështu emërtimi i flag-eve mbetet i njëjtë për të dy pjesët.
-2. Globalisht **dhe** brenda `Lloji_i_procedures`, njësoj.
-3. Për "gabim", gjej pragun nga vetë të dhënat (si në 2.1: krahaso vlerën më të madhe reale të kuptimtë me vlerat qartazi të pamundura), jo një numër i hamendësuar.
-4. Rezultatet te `reports/outliers/`, një skedar për çdo kontroll.
+Për ofertat, `cpv_count` dhe kontratat për fitues (detektim univariant), si dhe për detektimin multivariant mbi 9 vetitë e PCA-së me distancën Mahalanobis, zbatohet e njëjta logjikë si te shumat dhe koha:
+1. Përdoret `src.common.outliers.detect` (dhe `outlier_status`), jo një metodë e re, që emërtimi i flag-eve të jetë i njëjtë për të gjitha kolonat.
+2. Detektimi bëhet globalisht **dhe** brenda `Lloji_i_procedures`; statusi vendoset nga flag-et brenda llojit, dhe grupet ku IQR ose MAD = 0 nuk testohen (`drop_zero_spread`).
+3. Pragu i "gabim" gjendet nga vetë të dhënat (si në 2.1: krahasohet vlera më e madhe reale e kuptimtë me vlerat qartazi të pamundura), jo nga një numër i hamendësuar.
+4. Rezultatet ruhen te `reports/outliers/`, një skedar për çdo kontroll.
 
-## 4. Pjesa e Tringës: konkurrenca, procedurat dhe fituesit
+## 4. Konkurrenca, procedurat dhe fituesit
 
 > Kodi: [`src/outliers/competition_winners.py`](../src/outliers/competition_winners.py) · Ekzekutimi: `python -m src.outliers.competition_winners` · Raportet: [`reports/outliers/`](../reports/outliers/) (skedarët `competition_*`, `winners_*`, `consistency_*`, `multivariate_*`) · Flag-et: `data/processed/outliers_competition_winners.csv` (një rresht për procedurë, me çelësat `Numri_i_references`, `Autoriteti_kontraktues`, `year`)
 
@@ -165,7 +165,7 @@ $$D^2(x) = (x - \mu)^\top \Sigma^{-1} (x - \mu)$$
 - **Pse Mahalanobis dhe jo z-score për secilën kolonë:** merr parasysh korrelacionet. Një procedurë me fond të madh **dhe** vlerë fituese të vogël mund të jetë normale në secilën kolonë veç e veç, por e pazakontë në kombinim, sepse fondi dhe vlera kanë korrelacion 0.99.
 - **Pragu:** χ² me 9 shkallë lirie, 99.9% → **D² > 27.877**.
 - **Mënjanimi i efektit maskues:** mesatarja dhe kovarianca e zakonshme tërhiqen nga vetë përjashtuesit dhe i bëjnë ata të duken më afër. Prandaj vlerësohen në dy hapa: (1) pa gabimet e njohura të shumave (shih më poshtë); (2) përsëri, pa përjashtuesit e hapit të parë. Ky është një version i thjeshtë i idesë së kovariancës robuste (MCD).
-- **Gabimet e njohura të shumave:** pragu i Semines (> 100 miliardë lekë), vlerat ≤ 1 lek dhe **vlera fituese ≥ 100 herë ose ≤ 1/100 e fondit limit**. Rregulli i fundit doli nga vetë detektimi: në versionin e parë, histogrami i D² kishte një grumbull të dytë të ndarë (D² ≈ 250–800, ~5,700 procedura, të klasifikuara gabimisht si "e vërtetë por e rrallë"). Këto procedura kishin raport vlerë/fond ≈ 0.0001 ose ≈ 1000. Shpërndarja e raportit ([`value_fund_ratio.csv`](../reports/outliers/value_fund_ratio.csv)) e tregon qartë:
+- **Gabimet e njohura të shumave:** pragu i shumave nga §2.1 (> 100 miliardë lekë), vlerat ≤ 1 lek dhe **vlera fituese ≥ 100 herë ose ≤ 1/100 e fondit limit**. Rregulli i fundit doli nga vetë detektimi: në versionin e parë, histogrami i D² kishte një grumbull të dytë të ndarë (D² ≈ 250–800, ~5,700 procedura, të klasifikuara gabimisht si "e vërtetë por e rrallë"). Këto procedura kishin raport vlerë/fond ≈ 0.0001 ose ≈ 1000. Shpërndarja e raportit ([`value_fund_ratio.csv`](../reports/outliers/value_fund_ratio.csv)) e tregon qartë:
 
   | Raporti vlerë fituese / fond | Procedura |
   |---|---|
@@ -193,11 +193,11 @@ Të **5,985** gabimet e njohura dalin përjashtuese edhe nga Mahalanobis (100%) 
 
 **Interpretimi i numrit të përjashtuesve:** me shpërndarje normale shumëdimensionale do të prisnim 0.1% mbi prag (~200 procedura), ndërsa gjejmë 6.9%. Kjo **nuk** do të thotë 6.9% gabime. Tregon që të dhënat nuk janë normale: numrat e ofertave janë diskretë, shumat kanë bisht të gjatë edhe pas log-ut dhe `qualified_offer_share` grumbullohet në 0 dhe 1. Prandaj pragu χ² përdoret si **kriter seleksionimi**. Vendimi përfundimtar merret nga kombinimi global/grup dhe nga gabimet e njohura, jo vetëm nga D².
 
-**Cila veti e shtyn përjashtuesin** (veçoria me |z| më të madh, [`multivariate_drivers.csv`](../reports/outliers/multivariate_drivers.csv)): `Vlera_e_fituesit` (4,676), `qualified_offer_share` (3,171), `Fondi_limit` (2,849), `kohezgjatja_e_tenderit` (1,533). Shumat dominojnë, prandaj flag-et e shumave të Semines dhe ky flag multivariant plotësojnë njëri-tjetrin.
+**Cila veti e shtyn përjashtuesin** (veçoria me |z| më të madh, [`multivariate_drivers.csv`](../reports/outliers/multivariate_drivers.csv)): `Vlera_e_fituesit` (4,676), `qualified_offer_share` (3,171), `Fondi_limit` (2,849), `kohezgjatja_e_tenderit` (1,533). Shumat dominojnë, prandaj flag-et univariante të shumave (§2) dhe ky flag multivariant plotësojnë njëri-tjetrin.
 
 **Kontrolli me KNN (metoda e ushtrimeve):** në një mostër prej 20,000 procedurash llogaritet distanca mesatare nga 5 fqinjët më të afërt dhe merret e njëjta pjesë (6.76%) si përjashtuese ([`multivariate_knn_check.csv`](../reports/outliers/multivariate_knn_check.csv)). **42.0%** e përjashtuesve të Mahalanobis i gjen edhe KNN. Nëse metodat do të ishin të pavarura, do të prisnim 6.76%, pra përputhja është ≈6.2 herë më e madhe se rastësia. Korrelacioni Spearman mes D² dhe distancës KNN është 0.49. Dy metoda me ide të ndryshme (distanca nga qendra kundrejt dendësisë lokale) tregojnë kryesisht të njëjtat procedura. Dallimi vjen nga përjashtuesit lokalë, që KNN i gjen e Mahalanobis jo.
 
-### 4.6 Flag-et që i jap për dataset-in final
+### 4.6 Flag-et për dataset-in final
 
 Skedari `data/processed/outliers_competition_winners.csv` ka të njëjtën renditje rreshtash si `prokurimi_final.csv`:
 

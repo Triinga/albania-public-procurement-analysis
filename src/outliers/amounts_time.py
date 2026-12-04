@@ -1,4 +1,4 @@
-"""Phase II, Semine's columns: outlier detection for the amounts and the time columns.
+"""Phase II: outlier detection for the amounts and the time columns.
 
 Detects outliers with IQR and a robust (MAD) z-score, globally and within
 `Lloji_i_procedures` (small and large procedures have a different scale, so a

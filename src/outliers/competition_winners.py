@@ -1,4 +1,4 @@
-"""Phase II, Tringa's columns: outliers in competition, procedures and winners.
+"""Phase II: outliers in competition, procedures and winners.
 
 1. Univariate detection (same methods as src.outliers.amounts_time, from
    src.common.outliers): IQR and the robust MAD z-score, on the log scale,
@@ -280,7 +280,7 @@ def robust_d2(X, known_errors):
 def amount_errors(df):
     """Amounts already known to be impossible.
 
-    - Semine's threshold (above 100 billion lek) and the values <= 1 lek (Phase I);
+    - the amounts threshold of src.outliers.amounts_time (above 100 billion lek) and the values <= 1 lek (Phase I);
     - a winner value 100 times above or below the fund limit. The ratio
       value/fund is 0.1-3.2 for 96% of procedures; beyond a factor of 100 the
       values sit in separate clusters (a peak at exactly x1000, i.e. one amount
