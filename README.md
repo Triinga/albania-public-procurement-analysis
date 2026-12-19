@@ -8,7 +8,7 @@ Projekt grupor (Grupi 13) për lëndën **Përgatitja dhe vizualizimi i të dhë
 |---|---|---|
 | **I — Përgatitja e të dhënave** | Mbledhja, tipet, kualiteti, integrimi, agregimi, mostrimi, pastrimi, vlerat e zbrazëta, krijimi i vetive, diskretizimi, binarizimi, transformimi, zgjedhja e vetive, PCA | ✅ E kompletuar |
 | **II — Detektimi i përjashtuesve dhe eksplorimi** | Detektim univariant (IQR, z-score i fortë/MAD) dhe multivariant (distanca Mahalanobis); ndarja e gabimeve reale nga vlerat e vërteta por të rralla; statistika përmbledhëse, korrelacione, krahasime sipas grupeve, tabela kryqëzimi, përqendrimi i tregut | ✅ E kompletuar |
-| **III — Vizualizimi** | — | Nuk ka filluar ende; nuk është pjesë e këtij repository-t |
+| **III — Vizualizimi** | Dashboard interaktiv në Power BI (6 faqe, slicer-a të sinkronizuar, drill-through, bookmark-e) dhe figura statike në Python — [`docs/faza3_vizualizimi.md`](docs/faza3_vizualizimi.md) | ✅ E kompletuar |
 
 ## Përmbajtja
 
@@ -81,7 +81,8 @@ Dokumentimi i detajuar i secilës pjesë të Fazës I: [`docs/values_winners.md`
     ├── procedure_competition/   # Faza I: procedura dhe konkurrenca (+ CPV, encoding, zgjedhja e vetive)
     ├── final/                   # Faza I + II: dataset-i përfundimtar (bashkon gjithçka)
     ├── outliers/                # Faza II: detektimi i përjashtuesve
-    └── exploration/             # Faza II: eksplorimi
+    ├── exploration/             # Faza II: eksplorimi
+    └── dashboard/               # Faza III: përgatitja për Power BI, numrat e kontrollit, figurat statike
 ```
 
 Të dhënat raw dhe dataset-et e gjeneruara nuk ruhen në git, sepse janë të mëdha dhe rikrijohen nga kodi. Në git ruhen vetëm kodi, dokumentimi dhe raportet.
@@ -148,6 +149,11 @@ python -m src.outliers.competition_winners     # konkurrenca, procedura dhe fitu
 # Faza II — Eksplorimi (kërkon raportet e detektimit më sipër)
 python -m src.exploration.amounts_time
 python -m src.exploration.competition_winners
+
+# Faza III — Dashboard-i (Power BI) dhe figurat statike (docs/faza3_vizualizimi.md)
+python -m src.dashboard.prepare
+python -m src.dashboard.page_checks
+python -m src.dashboard.static_figures
 ```
 
 Raportet ruhen te `reports/<pjesa>/`. Dataset-et dhe flag-et e gjeneruara ruhen te `data/processed/`; për procedurat dhe konkurrencën, te `reports/procedure_competition/<intervali>/` (edhe këto jashtë git-it).

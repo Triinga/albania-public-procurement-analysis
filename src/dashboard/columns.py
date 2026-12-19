@@ -1,14 +1,18 @@
 """Column selection for the Phase III Power BI dashboard.
 
-Phase III keeps only the 36 columns needed by the dashboard (plus the new
-`ka_gabim` flag) from data/processed/prokurimi_final.csv (108 columns); see
+Phase III keeps only the 37 columns needed by the dashboard (the plan's 36
+plus `afersia_me_zgjedhjet` for page 4, and the new `ka_gabim` flag) from data/processed/prokurimi_final.csv (108 columns); see
 the Phase III work plan, section 5, and docs/faza3_dashboard_setup.md.
 Everything else is dropped so the .pbix file stays fast to load and refresh.
 """
 
 IDENTIFICATION = ["Numri_i_references", "Autoriteti_kontraktues"]
+# `afersia_me_zgjedhjet` (4 groups around each election) is added for page 4:
+# `periudhe_parazgjedhore` is only its 0/1 binarisation and cannot show the
+# four periods the Phase II report compares (docs/exploration.md).
 TIME = ["year", "muaji_publikimit", "tremujori_publikimit", "Data_e_publikimit_corrected",
-        "periudha_covid", "periudhe_parazgjedhore", "ditet_nga_zgjedhjet"]
+        "periudha_covid", "periudhe_parazgjedhore", "afersia_me_zgjedhjet",
+        "ditet_nga_zgjedhjet"]
 PROCEDURE = ["Lloji_i_procedures", "Tipi_i_kontrates", "Anulluar",
              "kohezgjatja_e_tenderit", "ditet_publikim_hapje"]
 VALUE = ["Fondi_limit", "Fondi_limit_log", "Vlera_e_fituesit", "Vlera_e_fituesit_log"]

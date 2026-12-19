@@ -1,7 +1,7 @@
 """Phase III Power BI dashboard: data preparation for the `procedurat` table.
 
 Builds the dashboard-ready extract of data/processed/prokurimi_final.csv: the
-36 columns kept per the Phase III work plan (src.dashboard.columns), the new
+37 columns kept per the Phase III work plan (36 + afersia_me_zgjedhjet) (src.dashboard.columns), the new
 `ka_gabim` flag, and the `pca_mostra` sample used by the PCA scatter
 (page 5: ~20,000 of the rows that have a PC1 value, every 10th one).
 
@@ -52,7 +52,7 @@ def build(df):
     mostra = pca_mostra(procedurat)
     summary = pd.DataFrame([
         ("Rows (procedurat)", len(procedurat)),
-        ("Columns kept (plan: 36 + ka_gabim)", procedurat.shape[1]),
+        ("Columns kept (36 + afersia_me_zgjedhjet + ka_gabim)", procedurat.shape[1]),
         ("ka_gabim = True", int(procedurat["ka_gabim"].sum())),
         ("ka_gabim = True, %", round(100 * procedurat["ka_gabim"].mean(), 2)),
         ("Rows with PC1 (eligible for pca_mostra)", int(procedurat["PC1"].notna().sum())),
