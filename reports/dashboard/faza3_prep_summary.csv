@@ -1,6 +1,6 @@
 check,value
 Rows (procedurat),277764.0
-Columns kept (plan: 36 + ka_gabim),37.0
+Columns kept (36 + afersia_me_zgjedhjet + ka_gabim),38.0
 ka_gabim = True,10802.0
 "ka_gabim = True, %",3.89
 Rows with PC1 (eligible for pca_mostra),201837.0
