@@ -103,12 +103,12 @@ nga gabimet e shkallës (mesatarja 163 mln → 4.6 mln pa to).
 
 | # | Vizuali | Fushat | Titulli (= gjetja) | Kontroll |
 |---|---|---|---|---|
-| 1 | 2 kartela | `Mediana e fondit`, `Mediana e vleres fituese` | — | `faza3_faqja3_kpi.csv`; plani: mediana e fondit 390,000 |
-| 2 | Clustered column | X `Klasa e fondit`, Y `Nr procedurave` | "Shumica e tenderëve janë 100 mijë – 10 mln lekë; pak tenderë të mëdhenj mbajnë shumicën e vlerës" | `faza3_faqja3_histogram.csv` |
+| 1 | 2 kartela | `Mediana e fondit`, `Mediana e vleres fituese` | — | `faza3_faqja3_kpi.csv`: 390,000 (të gjitha) / 395,000 (pa gabime); vlera fituese 245,000 |
+| 2 | Clustered column | X `Klasa e fondit`, Y `Nr procedurave` | "73% e tenderëve kanë fond 100 mijë – 10 mln lekë" | `faza3_faqja3_histogram.csv` |
 | 3 | Clustered bar | `hhi_cpv`: Y `primary_cpv_division_name`, X `hhi`; Analytics → **Constant line** 1000 dhe 1800 | "Vetëm shërbimet financiare kalojnë pragun 1.000 (HHI 1,159)" | `concentration_by_cpv.csv` |
 | 4 | Line | `hhi_vjetor`: X `year`, Y `hhi` | "Tregu nuk është i përqendruar (HHI 78); kulmi i 2017 vjen nga një kontratë e vetme (29.5%)" | `concentration_by_year.csv`: 2017 = 914 |
 | 5 | Table | `top_fituesit`: `fituesi`, `kontrata`, `share_value_pct`, `share_contracts_pct`; Top N 10 sipas `share_value_pct` | "10 fituesit më të mëdhenj: 20.1% e vlerës, 10.9% e kontratave" | `concentration_overall.csv` |
-| 6 | Treemap | Category `primary_cpv_division_name`, Values `Vlera fituese (mld lekë)` | "Ndërtimi merr pjesën më të madhe të vlerës" (kontrollo emrin te CSV) | `faza3_faqja3_cpv.csv` |
+| 6 | Treemap | Category `primary_cpv_division_name`, Values `Vlera fituese (mld lekë)` | "Punimet e ndërtimit marrin 41% të vlerës fituese (411 nga 994 mld lekë)" | `faza3_faqja3_cpv.csv` |
 
 Ngjyra: blu për të dhënat dhe gri për pjesën tjetër. Te vizuali 3, ngjyros
 blu vetëm shtyllën mbi 1.000 (Format → Bars → fx → Rules: `hhi` ≥ 1000 → blu,
@@ -126,8 +126,8 @@ Shkruaje këtë në tooltip ose në një shënim të vogël mbi vizualet 3–5.
 |---|---|---|---|---|
 | 1 | Clustered column | X `periudha_covid`, Y `Mediana e fondit` | "Mediana e fondit rritet: 292 mijë para COVID → 500 mijë pas" | `_covid.csv`, kolona `mediana_fondi_pa_gabime` (Faza II: 291,666 / 400,000 / 500,000) |
 | 2 | Clustered column | X `periudha_covid`, Y `% anuluar` | "Anulimet bien nga 30% para COVID në 23%" | Faza II: 30.4 / 23.2 / 23.8% |
-| 3 | Clustered column | X `afersia_me_zgjedhjet`, Y `Mediana e fondit` | "4 muajt para zgjedhjeve: fondi tipik 449 mijë, kundrejt 367–380 mijë në periudhat e tjera" | `_zgjedhjet.csv` (Faza II: 380,000 / 449,183 / 375,000 / 367,000) |
-| 4 | Line | X `year`, Y `Nr procedurave`, Legend `tremujori_publikimit` **ose** Matrix vit × tremujor me formatim me ngjyrë | "T4 ka gjithmonë më shumë procedura (shpenzimi i buxhetit në fund të vitit)" (kontrollo me CSV para se ta lësh) | `_tremujori.csv`, `_vit_tremujor.csv` |
+| 3 | Clustered column | X `afersia_me_zgjedhjet`, Y `Mediana e fondit` | "4 muajt para zgjedhjeve: fondi tipik 458 mijë, kundrejt 370–388 mijë në periudhat e tjera" | `_zgjedhjet.csv`, pa gabime: 380,722 / 458,434 / 388,300 / 369,600 (Faza II: 380,000 / 449,183 / 375,000 / 367,000) |
+| 4 | Line | X `year`, Y `Nr procedurave`, Legend `tremujori_publikimit` **ose** Matrix vit × tremujor me formatim me ngjyrë | "Që nga 2020, tremujori i katërt ka çdo vit më shumë procedura" | `_tremujori.csv`: T1 62,984 · T2 74,783 · T3 60,393 · T4 79,604 |
 
 Te vizuali 3, ngjyros blu vetëm "Periudha parazgjedhore (4 muaj)" dhe gri të
 tjerat. Shto një **shënim** (text box) në faqe: *"Lidhje, jo provë shkaku: fondi

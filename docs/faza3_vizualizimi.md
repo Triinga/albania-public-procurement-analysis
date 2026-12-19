@@ -95,9 +95,9 @@ Figurat 3, 5 dhe 6 vijnë nga raportet e Fazës II; figurat 1, 2 dhe 4 kërkojn�
 | Figura | Gjetja |
 |---|---|
 | ![](../reports/figures/faza3/fig1_shperndarja_log.png) | Shumat janë shumë të anuara djathtas; në shkallë log del forma e tyre |
-| ![](../reports/figures/faza3/fig2_fondi_vs_vlera.png) | Gabimet e shkallës bien mbi vijat × 1.000 dhe × 1/1.000 |
+| ![](../reports/figures/faza3/fig2_fondi_vs_vlera.png) | Gabimet e shkallës: fonde të shënuara në mijëra lekë (× 1.000) dhe vlera fituese prej 1–100 lekë |
 | ![](../reports/figures/faza3/fig3_korrelacioni.png) | Fond–vlerë: Pearson 0.72, Spearman 0.90 — gabimet ulin vetëm Pearson-in |
-| ![](../reports/figures/faza3/fig4_pca.png) | Ku bien gabimet në hapësirën PCA |
+| ![](../reports/figures/faza3/fig4_pca.png) | Gabimet grumbullohen te PC1 negativ; rastet e rralla dhe të pasigurta te PC1 pozitiv |
 | ![](../reports/figures/faza3/fig5_konkurrenca_vjetore.png) | Më shumë oferta dhe më pak anulime: 33.4% → 21.9% |
 | ![](../reports/figures/faza3/fig6_hhi_cpv.png) | Vetëm shërbimet financiare kalojnë pragun 1.000 të HHI-së |
 
@@ -141,13 +141,15 @@ të PPT-së.
    COVID në 400,000 gjatë tij dhe 500,000 pas tij, ndërsa anulimet bien nga 30%
    në 23%.
 5. **Para zgjedhjeve fondi tipik është më i lartë.** Në 4 muajt para zgjedhjeve
-   mediana e fondit është 449,183 lekë, kundrejt 367,000–380,000 në periudhat
-   e tjera. Kjo është **lidhje, jo provë shkaku**.
+   mediana e fondit është 458,434 lekë pa gabimet (449,183 në raportin e Fazës
+   II), kundrejt 369,600–388,300 në periudhat e tjera. Kjo është **lidhje, jo provë shkaku**.
 6. **Institucionet dhe muajt dallohen shumë.**
    - Shëndetësia ka shumë tenderë me një ofertues: QSU "Nënë Tereza" 39.1%
      (4,415 procedura), Ministria e Shëndetësisë 41.1%, kundrejt Bashkisë së
      Tiranës me 10.2%.
    - Tetori ka më shumë procedura (28,306) dhe janari më pak (11,196).
+   - Punimet e ndërtimit marrin 41% të vlerës fituese, dhe Autoriteti Rrugor
+     Shqiptar është institucioni me vlerën më të madhe (140 mld lekë).
 
-Numrat e pikave 4–6 kontrollohen me `reports/dashboard/faza3_faqja*.csv` pas
-ekzekutimit të `page_checks` mbi të dhënat reale.
+Numrat e pikave 4–6 janë kontrolluar me `reports/dashboard/faza3_faqja*.csv`
+(`page_checks` mbi të dhënat reale).

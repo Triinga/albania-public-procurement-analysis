@@ -5,8 +5,8 @@ its static counterpart, made in Python with matplotlib, one finding each:
 
 1. fig1_shperndarja_log.png    -- fund and winning value on a log scale
                                    (the amounts are right-skewed).
-2. fig2_fondi_vs_vlera.png     -- fund vs winning value: the scale errors sit
-                                   on the x1,000 and x1/1,000 lines.
+2. fig2_fondi_vs_vlera.png     -- fund vs winning value: the scale errors
+                                   (funds in thousands, winning values of 1-100 lekë).
 3. fig3_korrelacioni.png       -- Pearson vs Spearman for the 9 features.
 4. fig4_pca.png                -- PC1 vs PC2, the errors coloured in red.
 5. fig5_konkurrenca_vjetore.png -- competition by year, three small panels
@@ -79,11 +79,11 @@ def save(fig, name, source, y=-0.02):
     print(f"Saved {OUT_DIR / name}")
 
 
-def lek_ticks(ax, axis="x"):
+def lek_ticks(ax, axis="x", only=None):
     """Label a log10 axis in lekë (1K, 1M, 1B ...) instead of exponents."""
-    labels = {3: "1 mijë", 4: "10 mijë", 5: "100 mijë", 6: "1 mln", 7: "10 mln",
+    labels = {0: "1", 1: "10", 2: "100", 3: "1 mijë", 4: "10 mijë", 5: "100 mijë", 6: "1 mln", 7: "10 mln",
               8: "100 mln", 9: "1 mld", 10: "10 mld", 11: "100 mld"}
-    ticks = list(labels)
+    ticks = only or list(labels)
     if axis == "x":
         ax.set_xticks(ticks, [labels[t] for t in ticks])
     else:
@@ -124,30 +124,38 @@ def _sample(df, mask):
 
 
 def fig_fund_vs_value(df):
+    """Red: the scale errors as defined in Phase II (winning value >= x100 or
+    <= x1/100 of the fund, docs/outliers.md). Other `ka_gabim` rows (e.g.
+    multivariate or consistency errors) sit on the diagonal and stay gray, so
+    the red marks only what this figure is about."""
     data = df[(df["Fondi_limit"] > 0) & (df["Vlera_e_fituesit"] > 0)]
     data = data.assign(x=np.log10(data["Fondi_limit"]), y=np.log10(data["Vlera_e_fituesit"]))
-    rest, errors = _sample(data, data["ka_gabim"])
+    ratio = data["y"] - data["x"]
+    scale_error = (ratio >= 2) | (ratio <= -2)
+    rest, errors = _sample(data, scale_error)
     fig, ax = plt.subplots(figsize=(7.5, 6.5))
     ax.scatter(rest["x"], rest["y"], s=4, color=GRAY, alpha=0.35, linewidths=0,
-               label="Pa gabim (mostër)", rasterized=True)
+               label="Të tjerat (mostër)", rasterized=True)
     ax.scatter(errors["x"], errors["y"], s=6, color=RED, alpha=0.7, linewidths=0,
-               label=f"Me gabim ({len(errors):,})", rasterized=True)
-    line = np.array([1, 12])
+               label=f"Gabim shkalle: ≥ ×100 ose ≤ ×1/100 ({len(errors):,})",
+               rasterized=True)
+    line = np.array([-1, 13])
     for shift, text, x_text in [(0, "vlera = fondi", 10.3), (3, "× 1.000", 7.6),
                                 (-3, "× 1/1.000", 10.3)]:
         ax.plot(line, line + shift, color=INK, linewidth=0.8, linestyle=":")
         ax.text(x_text, x_text + shift + 0.25, text, fontsize=8, color=INK,
                 ha="right", rotation=40, rotation_mode="anchor")
-    ax.set_xlim(2, 11.5)
-    ax.set_ylim(1, 12)
-    lek_ticks(ax, "x")
+    lek_ticks(ax, "x", only=[0, 2, 4, 6, 8, 10])
     lek_ticks(ax, "y")
+    ax.set_xlim(0, 11.5)
+    ax.set_ylim(0, 12)
     ax.set_xlabel("Fondi limit (lekë, shkallë log)")
     ax.set_ylabel("Vlera fituese (lekë, shkallë log)")
-    ax.set_title("Gabimet e shkallës bien mbi vijat × 1.000 dhe × 1/1.000")
+    ax.set_title("Gabimet e shkallës: fonde në mijëra lekë (× 1.000)\n"
+                 "dhe vlera fituese prej 1–100 lekë")
     ax.legend(loc="upper left", markerscale=3)
     save(fig, "fig2_fondi_vs_vlera.png",
-         f"prokurimi_final.csv; pa gabim: mostër {SCATTER_SAMPLE:,} pikë, gabimet të gjitha")
+         f"prokurimi_final.csv; të tjerat: mostër {SCATTER_SAMPLE:,} pikë, gabimet e shkallës të gjitha")
 
 
 def fig_pca(df):
@@ -171,7 +179,7 @@ def fig_pca(df):
                        linewidths=0, label=f"{label} ({len(part):,})", rasterized=True)
     ax.set_xlabel("PC1: madhësia dhe kompleksiteti kundrejt konkurrencës")
     ax.set_ylabel("PC2: shkalla e përgjithshme")
-    ax.set_title("Ku bien gabimet në hapësirën PCA (PC1 × PC2)")
+    ax.set_title("Gabimet grumbullohen te PC1 negativ;\nrastet e rralla dhe të pasigurta te PC1 pozitiv")
     ax.legend(loc="best", markerscale=3)
     save(fig, "fig4_pca.png", "prokurimi_final.csv (PC1, PC2, outlier_status_multivariant)")
 
