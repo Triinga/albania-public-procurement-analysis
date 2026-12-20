@@ -175,8 +175,8 @@ Dashboard interaktiv në **Power BI Desktop**, me 6 faqe, ndërtuar mbi `prokuri
 5. **Shumë dimensionale** — scatter PC1/PC2 sipas statusit Mahalanobis, matrica e korrelacionit (9 veti), scatter fond kundrejt vlerës fituese (log), sipas `ka_gabim`
 6. **Institucionet dhe muajt** — institucionet me më shumë tendera dhe më pak konkurrencë, sezonaliteti mujor
 
-**Verifikimi dhe dokumentimi**: skriptet [`src/dashboard/prepare.py`](src/dashboard/prepare.py), [`src/dashboard/page_checks.py`](src/dashboard/page_checks.py) dhe [`src/dashboard/static_figures.py`](src/dashboard/static_figures.py) riprodhojnë dhe verifikojnë jashtë Power BI-së numrat e secilës faqe; figurat statike te [`reports/figures/faza3/`](reports/figures/faza3/) dhe screenshot-et e çdo faqeje te [`reports/dashboard/screenshots/`](reports/dashboard/screenshots/). Katër hyperlinks të jashtëm (APP, KQZ, fjalori CPV, GitHub) janë të integruar në dashboard/prezantim.
+**Verifikimi dhe dokumentimi**: skriptet [`src/dashboard/prepare.py`](src/dashboard/prepare.py), [`src/dashboard/page_checks.py`](src/dashboard/page_checks.py) dhe [`src/dashboard/static_figures.py`](src/dashboard/static_figures.py) riprodhojnë dhe verifikojnë jashtë Power BI-së numrat e secilës faqe; figurat statike te [`reports/figures/faza3/`](reports/figures/faza3/) dhe screenshot-et e çdo faqeje te [`reports/dashboard/screenshots/`](reports/dashboard/screenshots/). Katër hyperlinks të jashtëm (APP, KQZ, fjalori CPV, GitHub) janë të integruar në dashboard.
 
 Gjatë zbatimit u identifikua dhe u zgjidh një mospërputhje mes planit të punës dhe dataset-it: kolona `outlier_status_vlera_kontrate`, e përmendur në plan, nuk ekziston si e tillë te `prokurimi_final.csv` — zëvendësohet me `statusi_kontrate_vs_vlere`, pa ndikuar numrin e `ka_gabim` (shpjeguar te `docs/faza3_vizualizimi.md`).
 
-Skedari i përbashkët `Prokurorimi_Albania.pbix` nuk ruhet në git (madhësia e tij) — dorëzohet në Google Classroom bashkë me prezantimin.
+Skedari i përbashkët `Prokurorimi_Albania.pbix` nuk ruhet në git (madhësia e tij) — dorëzohet në Google Classroom.
