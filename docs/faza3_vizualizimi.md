@@ -76,6 +76,7 @@ Llojet e vizualizimit sipas tipit të të dhënave:
 - Tooltip.
 - Drill-through sipas llojit të procedurës.
 - Slicer-i "Përjashto gabimet" kalon çdo faqe mes pamjes me dhe pa gabimet.
+- Bookmark-e "Me gabimet" / "Pa gabimet" te faqja 5, me dy butona për të kaluar mes tyre.
 
 <!-- Screenshot-et e faqeve: shto pasi të eksportohen nga Power BI -->
 | Faqja 1 | Faqja 2 | Faqja 3 |
