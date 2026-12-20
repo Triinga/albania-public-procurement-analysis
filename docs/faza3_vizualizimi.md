@@ -31,7 +31,7 @@ Hapat në Power BI (Power Query, DAX, tema, vizualet):
 
 | Tabela | Burimi | Rreshta | Përdoret te |
 |---|---|---|---|
-| `procedurat` | `prokurimi_final.csv`, 37 kolona + `ka_gabim` | 277,764 | të gjitha faqet |
+| `procedurat` | `data/processed/faza3_procedurat.csv` (`src.dashboard.prepare`), 37 kolona + `ka_gabim` | 277,764 | të gjitha faqet |
 | `pca_mostra` | `procedurat`, çdo i 10-ti rresht me `PC1` | 20,184 | faqja 5 |
 | `korrelacioni` | `reports/exploration/correlation_pearson_9_features.csv` (unpivot) | 81 | faqja 5 |
 | `hhi_vjetor` | `reports/exploration/concentration_by_year.csv` | 10 | faqja 3 |
@@ -43,7 +43,7 @@ Hapat në Power BI (Power Query, DAX, tema, vizualet):
 
 1. Leximi i CSV-së (UTF-8).
 2. Rreshti i parë bëhet titull.
-3. Mbahen 37 kolonat e [`src/dashboard/columns.py`](../src/dashboard/columns.py).
+3. Mbahen 37 kolonat e [`src/dashboard/columns.py`](../src/dashboard/columns.py) (zgjedhja bëhet në Python nga `prepare`).
 4. Vendosen tipet (numra, data, logjike).
 5. Shtohet kolona `ka_gabim` = TRUE nëse një nga 5 statuset e përjashtuesve të Fazës II është "gabim" (10,802 rreshta, 3.9%).
 
@@ -57,17 +57,16 @@ gabimet.
 |---|---|---|---|
 | 1 | Pasqyra | Sa procedura, sa vlerë, si ndryshojnë ndër vite? | kartela, linjë sipas vitit, kolona sipas tipit të kontratës |
 | 2 | Konkurrenca dhe anulimet | Ku ka pak konkurrencë dhe shumë anulime? | % një ofertues sipas llojit të procedurës, ofertat ndër vite, matricë anulimesh |
-| 3 | Shumat dhe përqendrimi | Sa janë shumat tipike dhe kush i fiton? | klasat e fondit, HHI sipas CPV dhe vitit, top fituesit, treemap CPV |
-| 4 | Koha: COVID dhe zgjedhjet | A ndryshojnë shumat rreth COVID dhe zgjedhjeve? | mediana e fondit sipas periudhës COVID dhe 4 grupeve zgjedhore, tremujorët |
+| 3 | Shumat dhe përqendrimi | Sa janë shumat tipike dhe kush i fiton? | mediana e fondit dhe e vlerës fituese, klasat e fondit, HHI sipas CPV |
+| 4 | Koha: COVID dhe zgjedhjet | A ndryshojnë shumat rreth COVID dhe zgjedhjeve? | mediana e fondit sipas periudhës COVID dhe sipas 4 grupeve zgjedhore |
 | 5 | Shumë dimensionale | Si duken gabimet në shumë dimensione? | scatter PCA, matricë korrelacioni, fond kundrejt vlerës (me/pa gabime) |
-| 6 | Institucionet dhe muajt | Cilat institucione dhe cilët muaj dallohen? | top institucionet, % një ofertues (≥ 100 procedura), muajt, matricë vit × muaj |
+| 6 | Institucionet dhe muajt | Cilat institucione dhe cilët muaj dallohen? | 15 institucionet me më shumë procedura, procedurat sipas muajve |
 
 Llojet e vizualizimit sipas tipit të të dhënave:
 
 - **Kategorike:** bar dhe kolonë.
 - **Numerike:** klasat e fondit, scatter.
-- **Kohore:** linjë, matricë vit × muaj.
-- **Hierarkike:** treemap CPV.
+- **Kohore:** linjë sipas vitit, kolona sipas muajve dhe periudhave.
 - **Shumëdimensionale:** PCA, matricë korrelacioni.
 
 **Interaktiviteti:**
