@@ -8,7 +8,7 @@ Projekt grupor (Grupi 13) për lëndën **Përgatitja dhe vizualizimi i të dhë
 |---|---|---|
 | **I — Përgatitja e të dhënave** | Mbledhja, tipet, kualiteti, integrimi, agregimi, mostrimi, pastrimi, vlerat e zbrazëta, krijimi i vetive, diskretizimi, binarizimi, transformimi, zgjedhja e vetive, PCA | ✅ E kompletuar |
 | **II — Detektimi i përjashtuesve dhe eksplorimi** | Detektim univariant (IQR, z-score i fortë/MAD) dhe multivariant (distanca Mahalanobis); ndarja e gabimeve reale nga vlerat e vërteta por të rralla; statistika përmbledhëse, korrelacione, krahasime sipas grupeve, tabela kryqëzimi, përqendrimi i tregut | ✅ E kompletuar |
-| **III — Vizualizimi** | — | Nuk ka filluar ende; nuk është pjesë e këtij repository-t |
+| **III — Vizualizimi** | Dashboard interaktiv në Power BI (6 faqe); baza e të dhënave, masat dhe faqet 1, 2, 5 (Semine); faqet 3, 4, 6 dhe dorëzimi përfundimtar (Tringa) | 🔶 Pjesa e parë e kompletuar (shih [Faza III](#faza-iii--vizualizimi)) |
 
 ## Përmbajtja
 
@@ -17,6 +17,7 @@ Projekt grupor (Grupi 13) për lëndën **Përgatitja dhe vizualizimi i të dhë
 3. [Mbledhja e të dhënave](#mbledhja-e-të-dhënave)
 4. [Struktura e repository-t](#struktura-e-repository-t)
 5. [Si ekzekutohet](#si-ekzekutohet)
+6. [Faza III — Vizualizimi](#faza-iii--vizualizimi)
 
 ## Gjetjet kryesore
 
@@ -35,6 +36,7 @@ Projekt grupor (Grupi 13) për lëndën **Përgatitja dhe vizualizimi i të dhë
 | **Eksplorimi** — [`docs/exploration.md`](docs/exploration.md) | Statistika përmbledhëse, korrelacione, krahasime COVID/zgjedhje, përqendrimi i tregut, interpretimi i PCA-së. |
 | **Hapat e Fazës I** — [`notebooks/01_parapercesimi.ipynb`](notebooks/01_parapercesimi.ipynb) | Çdo hap i përgatitjes së të dhënave, me shpjegime dhe rezultate. |
 | **Hapat e Fazës II** — [`notebooks/02_perjashtuesit_eksplorimi.ipynb`](notebooks/02_perjashtuesit_eksplorimi.ipynb) | Detektimi, mënjanimi i zbulimeve jo të sakta dhe eksplorimi, me shpjegime dhe rezultate. |
+| **Dashboard-i (Faza III)** — [`docs/faza3_dashboard_setup.md`](docs/faza3_dashboard_setup.md) | Baza e `.pbix`-it dhe faqet 1, 2, 5 (Pasqyra, Konkurrenca dhe anulimet, Shumë dimensionale); kodi Power Query/DAX, hapat dhe numrat e kontrollit. Screenshot-et: [`reports/dashboard/screenshots/`](reports/dashboard/screenshots/). |
 
 Dokumentimi i detajuar i secilës pjesë të Fazës I: [`docs/values_winners.md`](docs/values_winners.md) (vlerat dhe fituesit), [`docs/time_integration.md`](docs/time_integration.md) (koha dhe integrimi), [`docs/procedure_competition.md`](docs/procedure_competition.md) (procedura dhe konkurrenca).
 
@@ -71,9 +73,9 @@ Dokumentimi i detajuar i secilës pjesë të Fazës I: [`docs/values_winners.md`
 │   ├── raw/          # 10 CSV-të e APP-së (jo në git, ndahen në Google Drive)
 │   ├── processed/    # dataset-et e gjeneruara nga skriptet (jo në git)
 │   └── reference/    # tabelat ndihmëse (ndarjet CPV)
-├── docs/             # dokumentimi i secilës pjesë, i dataset-it final, i detektimit dhe i eksplorimit
+├── docs/             # dokumentimi i secilës pjesë, i dataset-it final, i detektimit, i eksplorimit dhe i Fazës III
 ├── notebooks/        # 01: hapat e Fazës I · 02: detektimi, mënjanimi dhe eksplorimi i Fazës II
-├── reports/          # tabelat e rezultateve (CSV), një folder për secilën pjesë/hap
+├── reports/          # tabelat e rezultateve (CSV), një folder për secilën pjesë/hap; dashboard/ për Fazën III
 └── src/
     ├── common/                 # funksione të përbashkëta (leximi, kualiteti, transformimi, PCA, detektimi)
     ├── values_winners/          # Faza I: vlerat dhe fituesit (+ transformimi, agregimi, PCA)
@@ -81,7 +83,8 @@ Dokumentimi i detajuar i secilës pjesë të Fazës I: [`docs/values_winners.md`
     ├── procedure_competition/   # Faza I: procedura dhe konkurrenca (+ CPV, encoding, zgjedhja e vetive)
     ├── final/                   # Faza I + II: dataset-i përfundimtar (bashkon gjithçka)
     ├── outliers/                # Faza II: detektimi i përjashtuesve
-    └── exploration/             # Faza II: eksplorimi
+    ├── exploration/             # Faza II: eksplorimi
+    └── dashboard/               # Faza III: përgatitja e të dhënave për dashboard-in (procedurat, ka_gabim, pca_mostra)
 ```
 
 Të dhënat raw dhe dataset-et e gjeneruara nuk ruhen në git, sepse janë të mëdha dhe rikrijohen nga kodi. Në git ruhen vetëm kodi, dokumentimi dhe raportet.
@@ -151,3 +154,20 @@ python -m src.exploration.competition_winners
 ```
 
 Raportet ruhen te `reports/<pjesa>/`. Dataset-et dhe flag-et e gjeneruara ruhen te `data/processed/`; për procedurat dhe konkurrencën, te `reports/procedure_competition/<intervali>/` (edhe këto jashtë git-it).
+
+## Faza III — Vizualizimi
+
+Dashboard interaktiv në **Power BI Desktop** (6 faqe), mbi `prokurimi_final.csv`. Ndarja e punës: Semine ndërton bazën dhe faqet 1, 2, 5; Tringa vazhdon me faqet 3, 4, 6 dhe dorëzimin përfundimtar. Detajet, kodi Power Query/DAX dhe numrat e kontrollit: [`docs/faza3_dashboard_setup.md`](docs/faza3_dashboard_setup.md).
+
+**E kompletuar (Semine):**
+
+- **Baza e `.pbix`-it**: tabela `procedurat` (36 kolona nga 108, sipas planit të punës, + flag-u i ri `ka_gabim`), mostra `pca_mostra` (~20,000 nga 201,837 rreshta me PCA, për faqen 5), katër tabelat e vogla nga Faza II (`korrelacioni`, `hhi_vjetor`, `hhi_cpv`, `top_fituesit`), tabela `Masat` me 7 DAX measures, dhe tema (ngjyra kryesore + e kuqe vetëm për gabimet)
+- **Faqja 1 — Pasqyra**: kartela përmbledhëse, numri i procedurave sipas vitit, sipas tipit të kontratës, 4 slicer
+- **Faqja 2 — Konkurrenca dhe anulimet**: % me një ofertues sipas llojit të procedurës, ofertat kundrejt ofertave të kualifikuara sipas vitit, matricë anulimesh lloj×vit, tooltip
+- **Faqja 5 — Shumë dimensionale**: scatter PC1/PC2 sipas statusit Mahalanobis, matrica e korrelacionit (9 veti), scatter fond kundrejt vlerës fituese në log (sipas `ka_gabim`)
+- Screenshot-et e të treve faqeve: [`reports/dashboard/screenshots/`](reports/dashboard/screenshots/)
+- Skripti [`src/dashboard/prepare.py`](src/dashboard/prepare.py) (`python -m src.dashboard.prepare`) riprodhon dhe verifikon numrat e `procedurat`/`ka_gabim`/`pca_mostra` jashtë Power BI-së; raporti: [`reports/dashboard/faza3_prep_summary.csv`](reports/dashboard/faza3_prep_summary.csv)
+
+Një mospërputhje mes planit dhe dataset-it u gjet dhe u zgjidh gjatë kësaj pune (`outlier_status_vlera_kontrate` i planit nuk ekziston si i tillë; zëvendësohet me `statusi_kontrate_vs_vlere`, pa ndikuar numrin e `ka_gabim` — shpjeguar te `docs/faza3_dashboard_setup.md`, seksioni 0).
+
+**Mbetet (Tringa):** faqet 3 (Shumat dhe përqendrimi), 4 (Koha: COVID dhe zgjedhjet), 6 (Institucionet dhe muajt); renditja e faqeve 1–6; figurat statike nga notebook-et; përfundimet në PPT; kontrolli final dhe dorëzimi në Google Classroom. Skedari `.pbix` (`Faza3_v1_Semine.pbix`) nuk ruhet në git (shumë i madh) — ndahet te Google Drive i grupit.
