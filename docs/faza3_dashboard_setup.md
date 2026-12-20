@@ -244,8 +244,8 @@ Vizualizimet:
 3. **Scatter fond kundrejt vlerës fituese (log)**: burim `procedurat`, X =
    `Fondi_limit_log`, Y = `Vlera_e_fituesit_log`, ngjyra = `ka_gabim`.
    Titull: "Korrelacioni bie nga 0.98 në 0.72 për shkak të 5,985 gabimeve të
-   shkallës". Krahasimi me/pa gabimet bëhet me slicer-in "Përjashto gabimet"
-   (pa bookmark-e).
+   shkallës". Dy bookmark-e, "Pa gabimet" (`ka_gabim` = False) dhe "Me gabimet"
+   (pa filtër), me dy butona (Action → Bookmark) mbi faqe për të kaluar mes tyre.
 
 ## 8. Dorëzimi im (çfarë mbetet për ty, pas kësaj faqeje)
 
