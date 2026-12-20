@@ -8,7 +8,7 @@ Projekt grupor (Grupi 13) për lëndën **Përgatitja dhe vizualizimi i të dhë
 |---|---|---|
 | **I — Përgatitja e të dhënave** | Mbledhja, tipet, kualiteti, integrimi, agregimi, mostrimi, pastrimi, vlerat e zbrazëta, krijimi i vetive, diskretizimi, binarizimi, transformimi, zgjedhja e vetive, PCA | ✅ E kompletuar |
 | **II — Detektimi i përjashtuesve dhe eksplorimi** | Detektim univariant (IQR, z-score i fortë/MAD) dhe multivariant (distanca Mahalanobis); ndarja e gabimeve reale nga vlerat e vërteta por të rralla; statistika përmbledhëse, korrelacione, krahasime sipas grupeve, tabela kryqëzimi, përqendrimi i tregut | ✅ E kompletuar |
-| **III — Vizualizimi** | Dashboard interaktiv në Power BI (6 faqe); baza e të dhënave, masat dhe faqet 1, 2, 5 (Semine); faqet 3, 4, 6 dhe dorëzimi përfundimtar (Tringa) | 🔶 Pjesa e parë e kompletuar (shih [Faza III](#faza-iii--vizualizimi)) |
+| **III — Vizualizimi** | Dashboard interaktiv në Power BI dhe figura statike në Python; baza e të dhënave, masat dhe faqet 1, 2, 5 (Semine); faqet 3, 4, 6, figurat statike dhe dorëzimi përfundimtar (Tringa) — [`docs/faza3_vizualizimi.md`](docs/faza3_vizualizimi.md) | ✅ E kompletuar |
 
 ## Përmbajtja
 
@@ -84,7 +84,7 @@ Dokumentimi i detajuar i secilës pjesë të Fazës I: [`docs/values_winners.md`
     ├── final/                   # Faza I + II: dataset-i përfundimtar (bashkon gjithçka)
     ├── outliers/                # Faza II: detektimi i përjashtuesve
     ├── exploration/             # Faza II: eksplorimi
-    └── dashboard/               # Faza III: përgatitja e të dhënave për dashboard-in (procedurat, ka_gabim, pca_mostra)
+    └── dashboard/               # Faza III: përgatitja e të dhënave (procedurat, ka_gabim, pca_mostra), numrat e kontrollit, figurat statike
 ```
 
 Të dhënat raw dhe dataset-et e gjeneruara nuk ruhen në git, sepse janë të mëdha dhe rikrijohen nga kodi. Në git ruhen vetëm kodi, dokumentimi dhe raportet.
@@ -151,6 +151,11 @@ python -m src.outliers.competition_winners     # konkurrenca, procedura dhe fitu
 # Faza II — Eksplorimi (kërkon raportet e detektimit më sipër)
 python -m src.exploration.amounts_time
 python -m src.exploration.competition_winners
+
+# Faza III — Dashboard-i (Power BI) dhe figurat statike (docs/faza3_vizualizimi.md)
+python -m src.dashboard.prepare
+python -m src.dashboard.page_checks
+python -m src.dashboard.static_figures
 ```
 
 Raportet ruhen te `reports/<pjesa>/`. Dataset-et dhe flag-et e gjeneruara ruhen te `data/processed/`; për procedurat dhe konkurrencën, te `reports/procedure_competition/<intervali>/` (edhe këto jashtë git-it).
@@ -170,4 +175,10 @@ Dashboard interaktiv në **Power BI Desktop** (6 faqe), mbi `prokurimi_final.csv
 
 Një mospërputhje mes planit dhe dataset-it u gjet dhe u zgjidh gjatë kësaj pune (`outlier_status_vlera_kontrate` i planit nuk ekziston si i tillë; zëvendësohet me `statusi_kontrate_vs_vlere`, pa ndikuar numrin e `ka_gabim` — shpjeguar te `docs/faza3_dashboard_setup.md`, seksioni 0).
 
-**Mbetet (Tringa):** faqet 3 (Shumat dhe përqendrimi), 4 (Koha: COVID dhe zgjedhjet), 6 (Institucionet dhe muajt); renditja e faqeve 1–6; figurat statike nga notebook-et; përfundimet në PPT; kontrolli final dhe dorëzimi në Google Classroom. Skedari `.pbix` (`Faza3_v1_Semine.pbix`) nuk ruhet në git (shumë i madh) — ndahet te Google Drive i grupit.
+**E kompletuar (Tringa):**
+
+- **Faqja 3 — Shumat dhe përqendrimi**, **Faqja 4 — Koha: COVID dhe zgjedhjet**, **Faqja 6 — Institucionet dhe muajt**; renditja përfundimtare e faqeve dhe hyperlink-et (APP, KQZ, CPV, GitHub)
+- Numrat e kontrollit ([`src/dashboard/page_checks.py`](src/dashboard/page_checks.py)) dhe figurat statike ([`src/dashboard/static_figures.py`](src/dashboard/static_figures.py), [`reports/figures/faza3/`](reports/figures/faza3/))
+- Dokumentimi: [`docs/faza3_faqet_3_4_6.md`](docs/faza3_faqet_3_4_6.md) dhe README-ja e fazës [`docs/faza3_vizualizimi.md`](docs/faza3_vizualizimi.md); screenshot-et përfundimtare të faqeve: `reports/figures/faza3/faqja_1..6.png`
+
+Skedari `.pbix` nuk ruhet në git (shumë i madh) — dorëzohet në Google Classroom bashkë me prezantimin.
