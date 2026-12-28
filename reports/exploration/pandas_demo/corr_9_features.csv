@@ -1,0 +1,10 @@
+,Fondi_limit,Vlera_e_fituesit,ditet_publikim_hapje,kohezgjatja_e_tenderit,ditet_nga_zgjedhjet,Numri_i_ofertave_te_dorezuara,Numri_i_ofertave_te_kualifikuara,qualified_offer_share,cpv_count
+Fondi_limit,1.0,0.0,-0.03,0.15,-0.01,-0.03,-0.03,-0.03,-0.01
+Vlera_e_fituesit,0.0,1.0,-0.0,-0.0,-0.0,-0.0,-0.0,0.0,-0.0
+ditet_publikim_hapje,-0.03,-0.0,1.0,-0.17,0.05,0.08,0.1,0.05,0.03
+kohezgjatja_e_tenderit,0.15,-0.0,-0.17,1.0,-0.01,-0.26,-0.25,-0.09,-0.0
+ditet_nga_zgjedhjet,-0.01,-0.0,0.05,-0.01,1.0,0.02,0.04,0.05,0.01
+Numri_i_ofertave_te_dorezuara,-0.03,-0.0,0.08,-0.26,0.02,1.0,0.86,-0.11,0.14
+Numri_i_ofertave_te_kualifikuara,-0.03,-0.0,0.1,-0.25,0.04,0.86,1.0,0.29,0.05
+qualified_offer_share,-0.03,0.0,0.05,-0.09,0.05,-0.11,0.29,1.0,-0.14
+cpv_count,-0.01,-0.0,0.03,-0.0,0.01,0.14,0.05,-0.14,1.0
